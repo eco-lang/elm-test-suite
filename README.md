@@ -12,6 +12,7 @@ report of where their outcomes differ. Out of the box it installs and runs:
 | `elm-0.19.1` | Elm 0.19.1 (the default) |
 | `elm-0.19.2` | Elm 0.19.2 |
 | `elm-0.19.3` | Elm 0.19.3 |
+| `elm-0.19.4` | Elm 0.19.4 (not on npm yet: download `elm-0.19.4-<platform>.gz` from the [GitHub release](https://github.com/elm/compiler/releases/tag/0.19.4), gunzip it to `compilers/elm-0.19.4/elm` and make it executable) |
 | `lamdera-1.5.0` | Lamdera 1.5.0 (built on Elm 0.19.3) |
 
 Adding another compiler (a new Elm release, a release candidate, a fork) is one entry in

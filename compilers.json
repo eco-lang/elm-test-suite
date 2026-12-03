@@ -16,6 +16,11 @@
       "command": "node_modules/elm-0.19.3/bin/elm",
       "target": "js"
     },
+    "elm-0.19.4": {
+      "description": "Elm 0.19.4, the linux-x64 binary from the GitHub release (not yet on npm)",
+      "command": "compilers/elm-0.19.4/elm",
+      "target": "js"
+    },
     "lamdera-1.5.0": {
       "description": "Lamdera 1.5.0 (built on Elm 0.19.3), from the npm package lamdera@0.19.3-1.5.0",
       "command": "node_modules/lamdera-1.5.0/bin/lamdera",

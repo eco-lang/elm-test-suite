@@ -70,6 +70,16 @@ jobs:
       - name: Install the compilers
         run: pnpm install --frozen-lockfile
 
+      # Elm 0.19.4 is not on npm yet: take the binary from its GitHub release (compilers.json points
+      # at compilers/elm-0.19.4/elm). Replace with an npm alias in package.json once it is published.
+      - name: Install Elm 0.19.4 from its GitHub release
+        run: |
+          mkdir -p compilers/elm-0.19.4
+          curl -fsSL https://github.com/elm/compiler/releases/download/0.19.4/elm-0.19.4-linux-x64.gz \
+            | gunzip > compilers/elm-0.19.4/elm
+          chmod +x compilers/elm-0.19.4/elm
+          compilers/elm-0.19.4/elm --version
+
       # The result cache (runner/run.js, plans/test-result-cache.md): each test's result under a hash
       # of everything it depends on, so a test whose inputs have not changed is neither compiled nor
       # run again. The newest cache is restored (this branch's, else master's); a lost cache only
