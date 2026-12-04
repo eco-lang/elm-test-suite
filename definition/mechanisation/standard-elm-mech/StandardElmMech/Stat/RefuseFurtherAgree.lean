@@ -5,8 +5,9 @@
 
   `fitsB tbl τ p`: every constructor pattern in p stands at a constructed type (not a literal one)
   whose constructors are, by name, those of the first type in the table that has the pattern's
-  constructor (`sibs`), and its arguments fit the argument types the table gives. Constants do not
-  fit (the deciders of RefuseFurther.lean treat them apart). `useful_agree`: Maranget's algorithm
+  constructor (`sibs`), and its arguments fit the argument types the table gives. Constants fit
+  at the literal type of their kind, in range: a constant's type is forced as a constructor's is
+  (r:s-atpat-scon: an integer constant is Int, never Float). `useful_agree`: Maranget's algorithm
   gives the same answer at two column types at which the same rows fit. `con_fits`: a constructor
   pattern that the checker types by a scheme of a constructor the table agrees with (`schemeOKB`)
   fits at the type the checker gives it.
@@ -24,7 +25,7 @@ def sibs (tbl : ConTable) (k : String) : List String :=
 mutual
 def fitsB (tbl : ConTable) : Ty → PatN → Bool
   | _, .wild => true
-  | _, .den _ => false
+  | τ, .den d => litKind τ == some d.kind && d.inRange
   | τ, .con k args =>
     (litKind τ).isNone && decide ((ctorsAt tbl τ).map (·.1) = sibs tbl k) &&
     (match argTys tbl τ k with
@@ -51,7 +52,8 @@ theorem fitsB_of {tbl : ConTable} {τ : Ty} {k : String} {args : List PatN} {as 
     (h4 : fitsListB tbl as args = true) : fitsB tbl τ (.con k args) = true := by
   simp [fitsB, h1, h2, h3, h4]
 
-theorem fitsB_den {tbl : ConTable} {τ : Ty} {d : Den} : fitsB tbl τ (.den d) = false := by simp [fitsB]
+theorem fitsB_den {tbl : ConTable} {τ : Ty} {d : Den} :
+    fitsB tbl τ (.den d) = true ↔ litKind τ = some d.kind ∧ d.inRange = true := by simp [fitsB]
 
 theorem fitsListB_cons {tbl : ConTable} {τ : Ty} {τs : List Ty} {p : PatN} {ps : List PatN} :
     fitsListB tbl (τ :: τs) (p :: ps) = (fitsB tbl τ p && fitsListB tbl τs ps) := by simp [fitsListB]
@@ -81,7 +83,7 @@ theorem fitsListB_wilds {tbl : ConTable} : ∀ (τs : List Ty), fitsListB tbl τ
 mutual
 theorem ptyped_of_fits (tbl : ConTable) : ∀ (τ : Ty) (p : PatN), fitsB tbl τ p = true → PTyped tbl τ p
   | _, .wild, _ => by simp [PTyped]
-  | _, .den _, h => by simp [fitsB] at h
+  | _, .den _, h => by simpa [PTyped] using fitsB_den.mp h
   | τ, .con k args, h => by
     obtain ⟨h1, _, as, has, hargs⟩ := fitsB_con h
     simp only [PTyped]
@@ -128,6 +130,30 @@ theorem spec_fits {tbl : ConTable} {τ : Ty} {τr : List Ty} {k : String} {as : 
       · exact ih r hr
     | .den _ :: _, hr, _ => exact ih r (by simpa [specializeCon] using hr)
     | [], hr, _ => exact ih r (by simpa [specializeCon] using hr)
+
+theorem specDen_fits {tbl : ConTable} {τ : Ty} {τr : List Ty} {d : Den} : ∀ (P : List (List PatN)),
+    (∀ r ∈ P, fitsListB tbl (τ :: τr) r = true) → ∀ r ∈ specializeDen d P, fitsListB tbl τr r = true
+  | [], _, r, hr => by simp [specializeDen] at hr
+  | r0 :: P, hP, r, hr => by
+    have ih := specDen_fits (d := d) P (fun r h => hP r (List.mem_cons_of_mem _ h))
+    have h0 := hP r0 List.mem_cons_self
+    match r0, hr, h0 with
+    | .wild :: rest, hr, h0 =>
+      simp only [specializeDen, List.mem_cons] at hr
+      simp only [fitsListB, Bool.and_eq_true] at h0
+      rcases hr with rfl | hr
+      · exact h0.2
+      · exact ih r hr
+    | .den d' :: rest, hr, h0 =>
+      simp only [specializeDen] at hr
+      split at hr
+      · simp only [fitsListB, Bool.and_eq_true] at h0
+        rcases List.mem_cons.mp hr with rfl | hr
+        · exact h0.2
+        · exact ih r hr
+      · exact ih r hr
+    | .con _ _ :: _, hr, _ => exact ih r (by simpa [specializeDen] using hr)
+    | [], hr, _ => exact ih r (by simpa [specializeDen] using hr)
 
 theorem default_fits {tbl : ConTable} {τ : Ty} {τr : List Ty} : ∀ (P : List (List PatN)),
     (∀ r ∈ P, fitsListB tbl (τ :: τr) r = true) → ∀ r ∈ defaultM P, fitsListB tbl τr r = true
@@ -213,7 +239,11 @@ theorem useful_agree (tbl : ConTable) (mode : Mode) : ∀ (f : Nat) (τs τs0 : 
     | p :: qs, τ :: τr, τ0 :: τr0, hq, hq0 =>
       simp only [fitsListB, Bool.and_eq_true] at hq hq0
       match p, hq, hq0 with
-      | .den _, hq, _ => simp [fitsB] at hq
+      | .den d, hq, hq0 =>
+        simp only [useful, List.headD_cons, List.tail_cons]
+        apply ih _ _ _ _ hq.2 hq0.2
+        intro r hr
+        exact ⟨specDen_fits P (fun r h => (hP r h).1) r hr, specDen_fits P (fun r h => (hP r h).2) r hr⟩
       | .con k args, hq, hq0 =>
         obtain ⟨_, _, as, has, hargs⟩ := fitsB_con hq.1
         obtain ⟨_, _, as0, has0, hargs0⟩ := fitsB_con hq0.1
@@ -286,32 +316,48 @@ theorem useful_agree (tbl : ConTable) (mode : Mode) : ∀ (f : Nat) (τs τs0 : 
             apply ih _ _ _ _ hq.2 hq0.2
             intro r hr
             exact ⟨default_fits P (fun r h => (hP r h).1) r hr, default_fits P (fun r h => (hP r h).2) r hr⟩
-        · have hrows : ∀ r ∈ P, ∃ rest, r = .wild :: rest := by
+        · by_cases hdn : ∃ r ∈ P, ∃ d rest, r = PatN.den d :: rest
+          · -- a constant at the head of a row fixes the column's literal kind at both types
+            obtain ⟨r, hr, d, rest, rfl⟩ := hdn
+            have h1 := (hP _ hr).1
+            have h2 := (hP _ hr).2
+            simp only [fitsListB, Bool.and_eq_true] at h1 h2
+            have hl := (fitsB_den.mp h1.1).1
+            have hl0 := (fitsB_den.mp h2.1).1
+            have key : useful tbl mode f τr (defaultM P) qs = useful tbl mode f τr0 (defaultM P) qs := by
+              apply ih _ _ _ _ hq.2 hq0.2
+              intro r hr
+              exact ⟨default_fits P (fun r h => (hP r h).1) r hr, default_fits P (fun r h => (hP r h).2) r hr⟩
+            simp only [useful, List.headD_cons, List.tail_cons, hl, hl0]
+            cases mode with
+            | exh => exact key
+            | irr => split <;> simp [key]
+          · have hrows : ∀ r ∈ P, ∃ rest, r = .wild :: rest := by
+              intro r hr
+              have h1 := (hP r hr).1
+              match r, hr, h1 with
+              | .wild :: rest, _, _ => exact ⟨rest, rfl⟩
+              | .con k args :: rest, hr, _ => exact absurd ⟨_, hr, k, args, rest, rfl⟩ hc
+              | .den d :: rest, hr, _ => exact absurd ⟨_, hr, d, rest, rfl⟩ hdn
+              | [], _, h1 => simp [fitsListB] at h1
+            have hhc : headCons P = [] := by
+              unfold headCons
+              rw [List.filterMap_eq_nil_iff.mpr]
+              · rfl
+              · intro r hr
+                obtain ⟨rest, rfl⟩ := hrows r hr
+                rfl
+            have hhd : headDens P = [] := by
+              unfold headDens
+              rw [List.filterMap_eq_nil_iff.mpr]
+              · rfl
+              · intro r hr
+                obtain ⟨rest, rfl⟩ := hrows r hr
+                rfl
+            rw [useful_allwild hhc hhd, useful_allwild hhc hhd]
+            apply ih _ _ _ _ hq.2 hq0.2
             intro r hr
-            have h1 := (hP r hr).1
-            match r, hr, h1 with
-            | .wild :: rest, _, _ => exact ⟨rest, rfl⟩
-            | .con k args :: rest, hr, _ => exact absurd ⟨_, hr, k, args, rest, rfl⟩ hc
-            | .den _ :: _, _, h1 => simp [fitsListB, fitsB] at h1
-            | [], _, h1 => simp [fitsListB] at h1
-          have hhc : headCons P = [] := by
-            unfold headCons
-            rw [List.filterMap_eq_nil_iff.mpr]
-            · rfl
-            · intro r hr
-              obtain ⟨rest, rfl⟩ := hrows r hr
-              rfl
-          have hhd : headDens P = [] := by
-            unfold headDens
-            rw [List.filterMap_eq_nil_iff.mpr]
-            · rfl
-            · intro r hr
-              obtain ⟨rest, rfl⟩ := hrows r hr
-              rfl
-          rw [useful_allwild hhc hhd, useful_allwild hhc hhd]
-          apply ih _ _ _ _ hq.2 hq0.2
-          intro r hr
-          exact ⟨default_fits P (fun r h => (hP r h).1) r hr, default_fits P (fun r h => (hP r h).2) r hr⟩
+            exact ⟨default_fits P (fun r h => (hP r h).1) r hr, default_fits P (fun r h => (hP r h).2) r hr⟩
 
 /-! ## Constructor schemes the table agrees with -/
 

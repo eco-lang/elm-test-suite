@@ -130,17 +130,155 @@ def s_elm_StandardApplicationStrictTest : Src.SProgram := Src.canonOrder <| Src.
     [Src.imp "Html" none none]
     [Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "before", .unit]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "app strict", .paren (Src.app (.paren (.lam [.wild] (Src.i 1))) [.paren (Src.app (Src.qv "Debug" "todo") [Src.str "x"])])])] (Src.app (Src.qv "Html" "text") [Src.str "done"]))] ]
 
+/-- tests/elm/src/StandardAsPatternFunArgTest.elm -/
+def s_elm_StandardAsPatternFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardAsPatternFunArgTest" [
+  Src.mdl (Src.hdr false "StandardAsPatternFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "f" none [.paren (.as (.tuple [Src.pv "a", Src.pv "b"]) "p")] (Src.bin "+" (Src.bin "+" (Src.v "a") (Src.v "b")) (Src.app (Src.qv "Tuple" "first") [Src.v "p"])), Src.val "testValue" none [] (Src.app (Src.v "f") [.tuple [Src.i 1, Src.i 2]]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardAsPatternLambdaTest.elm -/
+def s_elm_StandardAsPatternLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardAsPatternLambdaTest" [
+  Src.mdl (Src.hdr false "StandardAsPatternLambdaTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (Src.app (.paren (.lam [.paren (.as (.tuple [Src.pv "a", Src.pv "b"]) "p")] (Src.bin "+" (Src.bin "+" (Src.v "a") (Src.v "b")) (Src.app (Src.qv "Tuple" "first") [Src.v "p"])))) [.tuple [Src.i 1, Src.i 2]]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardAsPatternLetFunArgTest.elm -/
+def s_elm_StandardAsPatternLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardAsPatternLetFunArgTest" [
+  Src.mdl (Src.hdr false "StandardAsPatternLetFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.letE [.fn "g" none [.paren (.as (.tuple [Src.pv "a", Src.pv "b"]) "p")] (Src.bin "+" (Src.bin "+" (Src.v "a") (Src.v "b")) (Src.app (Src.qv "Tuple" "second") [Src.v "p"]))] (Src.app (Src.v "g") [.tuple [Src.i 1, Src.i 2]])), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
 /-- tests/elm/src/StandardCoreEvaluationExamplesTest.elm -/
 def s_elm_StandardCoreEvaluationExamplesTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardCoreEvaluationExamplesTest" [
   Src.mdl (Src.hdr false "StandardCoreEvaluationExamplesTest" (.items [.var "main"]))
     [Src.imp "Html" none none]
     [.custom "Tree" [] [("Leaf", []), ("Node", [Src.tc "Tree" [], Src.tc "Int" [], Src.tc "Tree" []])], Src.val "add1" (some (.fn (Src.tc "Int" []) (Src.tc "Int" []))) [Src.pv "n"] (Src.bin "+" (Src.v "n") (Src.i 1)), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "as-pattern", .paren (.caseE (.list [Src.i 1, Src.i 2]) [(.paren (.as (.paren (.cons (Src.pv "x") (.wild))) "whole"), .tuple [Src.v "x", Src.v "whole"]), (.wild, .tuple [Src.i 0, .list []])])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "unit pattern", .paren (Src.app (.paren (.lam [.unit] (Src.i 5))) [.unit])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "operator value", .paren (Src.app (.opVal "+") [Src.i 1, Src.i 2])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "partial basic value", .paren (Src.app (.opVal "+") [Src.i 1])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "partial constructor", .paren (Src.app (Src.c "Node") [Src.c "Leaf"])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "(&&) is strict", .paren (Src.app (.opVal "&&") [Src.c "False", Src.c "True"])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "pipe", .paren (Src.bin "|>" (Src.i 5) (Src.v "add1"))]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "mrule-fail", .paren (.caseE (Src.i 1) [(.lit (.int 0), Src.app (Src.qv "Debug" "todo") [Src.str "x"]), (.wild, Src.i 2)])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "Just 1", .paren (Src.app (Src.c "Just") [Src.i 1])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "inc 0.5", .paren (.letE [.fn "incF" none [Src.pv "n"] (Src.bin "+" (Src.v "n") (Src.i 1))] (Src.app (Src.v "incF") [Src.fl 5 (-1)]))]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "modBy 4 -5", .paren (Src.app (Src.v "modBy") [Src.i 4, .neg (Src.i 5)])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "remainderBy 4 -5", .paren (Src.app (Src.v "remainderBy") [Src.i 4, .neg (Src.i 5)])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "record field order", .paren (Src.bin "==" (.record [("a", Src.i 1), ("b", Src.i 2)]) (.record [("b", Src.i 2), ("a", Src.i 1)]))]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "compare strings", .paren (Src.app (Src.v "compare") [Src.str "ab", Src.str "abc"])]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "accessor", .paren (Src.app (.accessor "k") [.record [("k", Src.i 7), ("j", Src.i 8)]])])] (Src.app (Src.qv "Html" "text") [Src.str "done"]))] ]
 
+/-- tests/elm/src/StandardEmptyRecordPatternCaseTest.elm -/
+def s_elm_StandardEmptyRecordPatternCaseTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardEmptyRecordPatternCaseTest" [
+  Src.mdl (Src.hdr false "StandardEmptyRecordPatternCaseTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.caseE (.record [("a", Src.i 2)]) [(.record [], Src.i 1)]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardEmptyRecordPatternFunArgTest.elm -/
+def s_elm_StandardEmptyRecordPatternFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardEmptyRecordPatternFunArgTest" [
+  Src.mdl (Src.hdr false "StandardEmptyRecordPatternFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "f" none [.record []] (Src.i 1), Src.val "testValue" none [] (Src.app (Src.v "f") [.record []]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardEmptyRecordPatternLambdaTest.elm -/
+def s_elm_StandardEmptyRecordPatternLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardEmptyRecordPatternLambdaTest" [
+  Src.mdl (Src.hdr false "StandardEmptyRecordPatternLambdaTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (Src.app (.paren (.lam [.record []] (Src.i 1))) [.record []]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardEmptyRecordPatternLetDestructTest.elm -/
+def s_elm_StandardEmptyRecordPatternLetDestructTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardEmptyRecordPatternLetDestructTest" [
+  Src.mdl (Src.hdr false "StandardEmptyRecordPatternLetDestructTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.letE [.pat (.record []) (.record [("a", Src.i 2)])] (Src.i 1)), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardEmptyRecordPatternLetFunArgTest.elm -/
+def s_elm_StandardEmptyRecordPatternLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardEmptyRecordPatternLetFunArgTest" [
+  Src.mdl (Src.hdr false "StandardEmptyRecordPatternLetFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.letE [.fn "g" none [.record []] (Src.i 1)] (Src.app (Src.v "g") [.record [("a", Src.i 2)]])), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardEmptyRecordPatternWiderRecordTest.elm -/
+def s_elm_StandardEmptyRecordPatternWiderRecordTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardEmptyRecordPatternWiderRecordTest" [
+  Src.mdl (Src.hdr false "StandardEmptyRecordPatternWiderRecordTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "f" none [.record []] (Src.i 1), Src.val "testValue" none [] (Src.app (Src.v "f") [.record [("a", Src.i 2)]]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
 /-- tests/elm/src/StandardLetStrictTest.elm -/
 def s_elm_StandardLetStrictTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardLetStrictTest" [
   Src.mdl (Src.hdr false "StandardLetStrictTest" (.items [.var "main"]))
     [Src.imp "Html" none none]
     [Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "before", .unit]), .pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "let strict", .paren (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "todo") [Src.str "x"])] (Src.i 1))])] (Src.app (Src.qv "Html" "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardParenPatternFunArgTest.elm -/
+def s_elm_StandardParenPatternFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardParenPatternFunArgTest" [
+  Src.mdl (Src.hdr false "StandardParenPatternFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "f" none [.paren (Src.pv "x")] (Src.bin "+" (Src.v "x") (Src.i 1)), Src.val "testValue" none [] (Src.app (Src.v "f") [Src.i 1]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardParenPatternLetDestructTest.elm -/
+def s_elm_StandardParenPatternLetDestructTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardParenPatternLetDestructTest" [
+  Src.mdl (Src.hdr false "StandardParenPatternLetDestructTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.letE [.pat (.paren (Src.pv "x")) (Src.i 1)] (Src.bin "+" (Src.v "x") (Src.i 1))), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardSingleCtorPatternLambdaTest.elm -/
+def s_elm_StandardSingleCtorPatternLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardSingleCtorPatternLambdaTest" [
+  Src.mdl (Src.hdr false "StandardSingleCtorPatternLambdaTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [.custom "Box" [] [("Box", [Src.tc "Int" []])], Src.val "testValue" none [] (Src.app (.paren (.lam [.paren (Src.pc "Box" [Src.pv "x"])] (Src.v "x"))) [.paren (Src.app (Src.c "Box") [Src.i 7])]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardSingleNullaryCtorCaseTest.elm -/
+def s_elm_StandardSingleNullaryCtorCaseTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardSingleNullaryCtorCaseTest" [
+  Src.mdl (Src.hdr false "StandardSingleNullaryCtorCaseTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [.custom "U" [] [("U", [])], Src.val "testValue" none [] (.caseE (Src.c "U") [(Src.pc "U" [], Src.i 1)]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm -/
+def s_elm_StandardSingleNullaryCtorFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardSingleNullaryCtorFunArgTest" [
+  Src.mdl (Src.hdr false "StandardSingleNullaryCtorFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [.custom "U" [] [("U", [])], Src.val "f" none [Src.pc "U" []] (Src.i 1), Src.val "testValue" none [] (Src.app (Src.v "f") [Src.c "U"]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm -/
+def s_elm_StandardSingleNullaryCtorLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardSingleNullaryCtorLambdaTest" [
+  Src.mdl (Src.hdr false "StandardSingleNullaryCtorLambdaTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [.custom "U" [] [("U", [])], Src.val "testValue" none [] (Src.app (.paren (.lam [Src.pc "U" []] (Src.i 1))) [Src.c "U"]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm -/
+def s_elm_StandardSingleNullaryCtorLetDestructTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardSingleNullaryCtorLetDestructTest" [
+  Src.mdl (Src.hdr false "StandardSingleNullaryCtorLetDestructTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [.custom "U" [] [("U", [])], Src.val "testValue" none [] (.letE [.pat (Src.pc "U" []) (Src.c "U")] (Src.i 1)), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm -/
+def s_elm_StandardSingleNullaryCtorLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardSingleNullaryCtorLetFunArgTest" [
+  Src.mdl (Src.hdr false "StandardSingleNullaryCtorLetFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [.custom "U" [] [("U", [])], Src.val "testValue" none [] (.letE [.fn "g" none [Src.pc "U" []] (Src.i 1)] (Src.app (Src.v "g") [Src.c "U"])), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardTriplePatternLambdaTest.elm -/
+def s_elm_StandardTriplePatternLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardTriplePatternLambdaTest" [
+  Src.mdl (Src.hdr false "StandardTriplePatternLambdaTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (Src.app (.paren (.lam [.tuple [Src.pv "a", Src.pv "b", Src.pv "c"]] (Src.bin "+" (Src.bin "+" (Src.v "a") (Src.v "b")) (Src.v "c")))) [.tuple [Src.i 1, Src.i 2, Src.i 3]]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardTriplePatternLetFunArgTest.elm -/
+def s_elm_StandardTriplePatternLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardTriplePatternLetFunArgTest" [
+  Src.mdl (Src.hdr false "StandardTriplePatternLetFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.letE [.fn "g" none [.tuple [Src.pv "a", Src.pv "b", Src.pv "c"]] (Src.bin "+" (Src.bin "+" (Src.v "a") (Src.v "b")) (Src.v "c"))] (Src.app (Src.v "g") [.tuple [Src.i 1, Src.i 2, Src.i 3]])), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardTuplePatternLetFunArgTest.elm -/
+def s_elm_StandardTuplePatternLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardTuplePatternLetFunArgTest" [
+  Src.mdl (Src.hdr false "StandardTuplePatternLetFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.letE [.fn "g" none [.tuple [Src.pv "a", Src.pv "b"]] (Src.bin "+" (Src.v "a") (Src.v "b"))] (Src.app (Src.v "g") [.tuple [Src.i 1, Src.i 2]])), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardUnitPatternFunArgTest.elm -/
+def s_elm_StandardUnitPatternFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardUnitPatternFunArgTest" [
+  Src.mdl (Src.hdr false "StandardUnitPatternFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "f" none [.unit] (Src.i 1), Src.val "testValue" none [] (Src.app (Src.v "f") [.unit]), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardUnitPatternLetDestructTest.elm -/
+def s_elm_StandardUnitPatternLetDestructTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardUnitPatternLetDestructTest" [
+  Src.mdl (Src.hdr false "StandardUnitPatternLetDestructTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.letE [.pat (.unit) (.unit)] (Src.i 1)), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
+
+/-- tests/elm/src/StandardUnitPatternLetFunArgTest.elm -/
+def s_elm_StandardUnitPatternLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StandardUnitPatternLetFunArgTest" [
+  Src.mdl (Src.hdr false "StandardUnitPatternLetFunArgTest" (.items [.var "main"]))
+    [Src.imp "Html" none (some (.items [.var "text"]))]
+    [Src.val "testValue" none [] (.letE [.fn "g" none [.unit] (Src.i 1)] (Src.app (Src.v "g") [.unit])), Src.val "main" none [] (.letE [.pat (.wild) (Src.app (Src.qv "Debug" "log") [Src.str "testValue", Src.v "testValue"])] (Src.app (Src.v "text") [Src.str "done"]))] ]
 
 /-- tests/elm/src/StringCasePatternCommaTest.elm -/
 def s_elm_StringCasePatternCommaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "StringCasePatternCommaTest" [
@@ -333,8 +471,31 @@ def srcShard_SrcElm_StandardA9 : List (String × Src.SProgram) :=
    ("StandardA99RecordPatternSharedVariableTest", s_elm_StandardA99RecordPatternSharedVariableTest),
    ("StandardA99RecordPatternTwoVariablesTest", s_elm_StandardA99RecordPatternTwoVariablesTest),
    ("StandardApplicationStrictTest", s_elm_StandardApplicationStrictTest),
+   ("StandardAsPatternFunArgTest", s_elm_StandardAsPatternFunArgTest),
+   ("StandardAsPatternLambdaTest", s_elm_StandardAsPatternLambdaTest),
+   ("StandardAsPatternLetFunArgTest", s_elm_StandardAsPatternLetFunArgTest),
    ("StandardCoreEvaluationExamplesTest", s_elm_StandardCoreEvaluationExamplesTest),
+   ("StandardEmptyRecordPatternCaseTest", s_elm_StandardEmptyRecordPatternCaseTest),
+   ("StandardEmptyRecordPatternFunArgTest", s_elm_StandardEmptyRecordPatternFunArgTest),
+   ("StandardEmptyRecordPatternLambdaTest", s_elm_StandardEmptyRecordPatternLambdaTest),
+   ("StandardEmptyRecordPatternLetDestructTest", s_elm_StandardEmptyRecordPatternLetDestructTest),
+   ("StandardEmptyRecordPatternLetFunArgTest", s_elm_StandardEmptyRecordPatternLetFunArgTest),
+   ("StandardEmptyRecordPatternWiderRecordTest", s_elm_StandardEmptyRecordPatternWiderRecordTest),
    ("StandardLetStrictTest", s_elm_StandardLetStrictTest),
+   ("StandardParenPatternFunArgTest", s_elm_StandardParenPatternFunArgTest),
+   ("StandardParenPatternLetDestructTest", s_elm_StandardParenPatternLetDestructTest),
+   ("StandardSingleCtorPatternLambdaTest", s_elm_StandardSingleCtorPatternLambdaTest),
+   ("StandardSingleNullaryCtorCaseTest", s_elm_StandardSingleNullaryCtorCaseTest),
+   ("StandardSingleNullaryCtorFunArgTest", s_elm_StandardSingleNullaryCtorFunArgTest),
+   ("StandardSingleNullaryCtorLambdaTest", s_elm_StandardSingleNullaryCtorLambdaTest),
+   ("StandardSingleNullaryCtorLetDestructTest", s_elm_StandardSingleNullaryCtorLetDestructTest),
+   ("StandardSingleNullaryCtorLetFunArgTest", s_elm_StandardSingleNullaryCtorLetFunArgTest),
+   ("StandardTriplePatternLambdaTest", s_elm_StandardTriplePatternLambdaTest),
+   ("StandardTriplePatternLetFunArgTest", s_elm_StandardTriplePatternLetFunArgTest),
+   ("StandardTuplePatternLetFunArgTest", s_elm_StandardTuplePatternLetFunArgTest),
+   ("StandardUnitPatternFunArgTest", s_elm_StandardUnitPatternFunArgTest),
+   ("StandardUnitPatternLetDestructTest", s_elm_StandardUnitPatternLetDestructTest),
+   ("StandardUnitPatternLetFunArgTest", s_elm_StandardUnitPatternLetFunArgTest),
    ("StringCasePatternCommaTest", s_elm_StringCasePatternCommaTest),
    ("StringCreationMatrixTest", s_elm_StringCreationMatrixTest),
    ("StringEscapeCrTest", s_elm_StringEscapeCrTest),

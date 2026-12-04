@@ -17,6 +17,177 @@ def g_elm_StandardLetStrictTest : Program := {
     chk .not_ "let strict:" .data ],
   meaning := false }
 
+/-- tests/elm/src/StandardParenPatternFunArgTest.elm -/
+def g_elm_StandardParenPatternFunArgTest : Program := {
+  name := "StandardParenPatternFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "f" [.paren (P (pv "x"))] (bin "+" (v "x") (.atexp (.scon (.intF 1)))),
+    .fn "testValue" [] (ap (v "f") [.atexp (.scon (.intF 1))]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 2" .float ] }
+
+/-- tests/elm/src/StandardParenPatternLetDestructTest.elm -/
+def g_elm_StandardParenPatternLetDestructTest : Program := {
+  name := "StandardParenPatternLetDestructTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.pat (.paren (P (pv "x"))) (.atexp (.scon (.intF 1)))] (bin "+" (v "x") (.atexp (.scon (.intF 1))))),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 2" .float ] }
+
+/-- tests/elm/src/StandardSingleCtorPatternLambdaTest.elm -/
+def g_elm_StandardSingleCtorPatternLambdaTest : Program := {
+  name := "StandardSingleCtorPatternLambdaTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [("Box", [("Box", 1)])],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (ap (.atexp (.paren (lams [.paren (pcon "Box" [pv "x"])] (v "x")))) [.atexp (.paren (ap (c "Box") [i 7]))]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 7" .int ] }
+
+/-- tests/elm/src/StandardSingleNullaryCtorCaseTest.elm -/
+def g_elm_StandardSingleNullaryCtorCaseTest : Program := {
+  name := "StandardSingleNullaryCtorCaseTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [("U", [("U", 0)])],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (caseOf (c "U") [(P (pcA "U"), .atexp (.scon (.intF 1)))]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm -/
+def g_elm_StandardSingleNullaryCtorFunArgTest : Program := {
+  name := "StandardSingleNullaryCtorFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [("U", [("U", 0)])],
+  aliases := [],
+  defs := [
+    .fn "f" [pcA "U"] (.atexp (.scon (.intF 1))),
+    .fn "testValue" [] (ap (v "f") [c "U"]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm -/
+def g_elm_StandardSingleNullaryCtorLambdaTest : Program := {
+  name := "StandardSingleNullaryCtorLambdaTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [("U", [("U", 0)])],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (ap (.atexp (.paren (lams [pcA "U"] (.atexp (.scon (.intF 1)))))) [c "U"]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm -/
+def g_elm_StandardSingleNullaryCtorLetDestructTest : Program := {
+  name := "StandardSingleNullaryCtorLetDestructTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [("U", [("U", 0)])],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.pat (pcA "U") (c "U")] (.atexp (.scon (.intF 1)))),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm -/
+def g_elm_StandardSingleNullaryCtorLetFunArgTest : Program := {
+  name := "StandardSingleNullaryCtorLetFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [("U", [("U", 0)])],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.fn "g" [pcA "U"] (.atexp (.scon (.intF 1)))] (ap (v "g") [c "U"])),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardTriplePatternLambdaTest.elm -/
+def g_elm_StandardTriplePatternLambdaTest : Program := {
+  name := "StandardTriplePatternLambdaTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (ap (.atexp (.paren (lams [ptup3 (P (pv "a")) (P (pv "b")) (P (pv "c"))] (bin "+" (bin "+" (v "a") (v "b")) (v "c"))))) [tup3 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2))) (.atexp (.scon (.intF 3)))]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 6" .float ] }
+
+/-- tests/elm/src/StandardTriplePatternLetFunArgTest.elm -/
+def g_elm_StandardTriplePatternLetFunArgTest : Program := {
+  name := "StandardTriplePatternLetFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.fn "g" [ptup3 (P (pv "a")) (P (pv "b")) (P (pv "c"))] (bin "+" (bin "+" (v "a") (v "b")) (v "c"))] (ap (v "g") [tup3 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2))) (.atexp (.scon (.intF 3)))])),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 6" .float ] }
+
+/-- tests/elm/src/StandardTuplePatternLetFunArgTest.elm -/
+def g_elm_StandardTuplePatternLetFunArgTest : Program := {
+  name := "StandardTuplePatternLetFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.fn "g" [ptup2 (P (pv "a")) (P (pv "b"))] (bin "+" (v "a") (v "b"))] (ap (v "g") [tup2 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2)))])),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 3" .float ] }
+
+/-- tests/elm/src/StandardUnitPatternFunArgTest.elm -/
+def g_elm_StandardUnitPatternFunArgTest : Program := {
+  name := "StandardUnitPatternFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "f" [.unit] (.atexp (.scon (.intF 1))),
+    .fn "testValue" [] (ap (v "f") [.atexp .unit]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardUnitPatternLetDestructTest.elm -/
+def g_elm_StandardUnitPatternLetDestructTest : Program := {
+  name := "StandardUnitPatternLetDestructTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.pat .unit (.atexp .unit)] (.atexp (.scon (.intF 1)))),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardUnitPatternLetFunArgTest.elm -/
+def g_elm_StandardUnitPatternLetFunArgTest : Program := {
+  name := "StandardUnitPatternLetFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.fn "g" [.unit] (.atexp (.scon (.intF 1)))] (ap (v "g") [.atexp .unit])),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
 /-- tests/elm/src/StringCasePatternCommaTest.elm -/
 def g_elm_StringCasePatternCommaTest : Program := {
   name := "StringCasePatternCommaTest", source := "tests/elm/src",
@@ -276,6 +447,20 @@ def g_elm_TailRecNestedStringCaseTest : Program := {
 /-- The programs of this shard. -/
 def shard_Elm_StandardL : List Program :=
   [g_elm_StandardLetStrictTest,
+   g_elm_StandardParenPatternFunArgTest,
+   g_elm_StandardParenPatternLetDestructTest,
+   g_elm_StandardSingleCtorPatternLambdaTest,
+   g_elm_StandardSingleNullaryCtorCaseTest,
+   g_elm_StandardSingleNullaryCtorFunArgTest,
+   g_elm_StandardSingleNullaryCtorLambdaTest,
+   g_elm_StandardSingleNullaryCtorLetDestructTest,
+   g_elm_StandardSingleNullaryCtorLetFunArgTest,
+   g_elm_StandardTriplePatternLambdaTest,
+   g_elm_StandardTriplePatternLetFunArgTest,
+   g_elm_StandardTuplePatternLetFunArgTest,
+   g_elm_StandardUnitPatternFunArgTest,
+   g_elm_StandardUnitPatternLetDestructTest,
+   g_elm_StandardUnitPatternLetFunArgTest,
    g_elm_StringCasePatternCommaTest,
    g_elm_StringCreationMatrixTest,
    g_elm_StringEscapeCrTest,

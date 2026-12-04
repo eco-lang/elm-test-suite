@@ -51,6 +51,10 @@ theorem refuse_elm_TypeMismatchRecordLeftOfAtMostTest : ¬ Stat.LegalProgram Sta
 theorem refuse_elm_TypeMismatchRecordPatternTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchRecordPatternTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
 
+/-- tests/elm/src/TypeMismatchRecordPatternUnannotatedTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchRecordPatternUnannotatedTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchRecordPatternUnannotatedTest :=
+  Stat.not_legal_of_wRefutes Stat.Btest_inv (by decide +kernel)
+
 /-- tests/elm/src/TypeMismatchRecordWhereEmptyClosedRecordTest.elm (inference) [parse] [harness] [params] -/
 theorem refuse_elm_TypeMismatchRecordWhereEmptyClosedRecordTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchRecordWhereEmptyClosedRecordTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)

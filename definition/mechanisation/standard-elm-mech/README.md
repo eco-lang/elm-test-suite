@@ -131,7 +131,7 @@ GB (`scripts/measure-build.sh`, 2026-11-11, after plan step 5). After a change t
 | `StandardElmMech/Stat/Refusals.lean` | Refusals (milestone 9d): inversion of Chapter 9's rules, and the lemmas that turn "no derivation checks", "no derivation meets the further restrictions" or "no derivation gives `main` a Chapter 9 type" into `¬ LegalProgram`, with no hypothesis about principality |
 | `StandardElmMech/Stat/RefuseScope.lean` | Refusals by scope, constructor arity and imports, for one module and for a module after a helper (`scopeFailB`) |
 | `StandardElmMech/Stat/RefuseTypes.lean` | Refusals by type expressions (aliases, constructor arguments, annotations, ports) and by the type of `main` (`typesFailB`, `mainFailB`), for every choice of generated names and variable sorts |
-| `StandardElmMech/Stat/RefuseFurtherAgree.lean`, `Stat/RefuseFurther.lean` | Refusals by exhaustiveness and irredundancy, at every type a derivation can give the patterns (`useful_agree`, `furtherFailB`) |
+| `StandardElmMech/Stat/RefuseFurtherAgree.lean`, `Stat/RefuseFurther.lean` | Refusals by exhaustiveness and irredundancy, at every type a derivation can give the patterns, constructor and constant patterns alike (`useful_agree`, `scon_fits`, `furtherFailB`) |
 | `StandardElmMech/Stat/RefuseAll.lean` | The refusal deciders `certify` tries, and the refusals of step 8's syntactic restrictions for one-module programs and texts without `main` |
 | `StandardElmMech/Stat/CertPrint.lean` | Printing contexts and terms for `certify` |
 | `StandardElmMech/Certs/` | Written by `lake exe certify`: the context of each list of imports of a one-module program, with the lemma that the imports give it (`Ctx_<name>.lean`, `ctx_<name>_eq`; the name is a hash of the imports, so the file depends on them only), one `legal_<project>_<Test>` theorem per compile-success test the translator does not translate (`Legal_*.lean`), one `refuse_<project>_<Test>` theorem per refused compile-error test (`Refusals_*.lean`), and the end-to-end theorems `wcheck_`, `legal_`, `spec_`, `mean_`, `ident_` of each translated test (`EndToEnd_*.lean`). A test's shard is fixed by its name (alphabetical buckets of `project/Test` with fixed bounds, `bucketOf` in Certify.lean; `EndToEnd_Elm_CaseF.lean` holds the keys from `elm/CaseF` to the next bound), and no shard imports another (only the `Ctx_` files of its tests' imports), so adding or removing a test changes one shard and Lake rebuilds only the shards that change; `CertsAll.lean` imports them all |
@@ -248,8 +248,9 @@ test), and `[native]` (the Lean compiler, for a theorem proved by
   worker (`dynBasis`).
 * `ident_<project>_<Test>` (608): the specialisation of the program is unique and is the reduced
   program the translator wrote (`ident_of_wCheck`, without hypothesis).
-* `refuse_<project>_<Test>` (Certs/Refusals_*.lean, all 287 compile-error tests: 70 by steps 8 and
-  9 and imports, 201 by step 11's core refutation, 15 by module-level W, 1 by W's type of `main`):
+* `refuse_<project>_<Test>` (Certs/Refusals_*.lean, all 312 compile-error tests: 82 by steps 8 and
+  9 and imports, among them 21 by the further restrictions, 207 by step 11's core refutation, 22 by
+  module-level W, 1 by W's type of `main`):
   the program is not legal, for every derivation.
 
 * `evExp_sound`: a value of the evaluator is a value of the book's relation `EvalExp`;

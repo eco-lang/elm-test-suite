@@ -78,11 +78,35 @@
    "ident": "ident_elm_UserBoolNamedCtorTest"},
   "elm/UnsafePatternTripleNestedPatternsPatternArgCasesTest":
   {"refuse": "refuse_elm_UnsafePatternTripleNestedPatternsPatternArgCasesTest"},
+  "elm/UnsafePatternStringConstantLetDestructTest":
+  {"refuse": "refuse_elm_UnsafePatternStringConstantLetDestructTest"},
+  "elm/UnsafePatternNilLetFunArgTest":
+  {"refuse": "refuse_elm_UnsafePatternNilLetFunArgTest"},
+  "elm/UnsafePatternNilFunArgTest":
+  {"refuse": "refuse_elm_UnsafePatternNilFunArgTest"},
+  "elm/UnsafePatternMultiCtorNullaryLetDestructTest":
+  {"refuse": "refuse_elm_UnsafePatternMultiCtorNullaryLetDestructTest"},
+  "elm/UnsafePatternMultiCtorLetFunArgTest":
+  {"refuse": "refuse_elm_UnsafePatternMultiCtorLetFunArgTest"},
+  "elm/UnsafePatternMultiCtorLambdaTest":
+  {"refuse": "refuse_elm_UnsafePatternMultiCtorLambdaTest"},
+  "elm/UnsafePatternMultiCtorFunArgTest":
+  {"refuse": "refuse_elm_UnsafePatternMultiCtorFunArgTest"},
   "elm/UnsafePatternMixedNestedAliasesAsPatternCasesTest":
   {"refuse": "refuse_elm_UnsafePatternMixedNestedAliasesAsPatternCasesTest"},
+  "elm/UnsafePatternListLiteralFunArgTest":
+  {"refuse": "refuse_elm_UnsafePatternListLiteralFunArgTest"},
+  "elm/UnsafePatternIntConstantFunArgTest":
+  {"refuse": "refuse_elm_UnsafePatternIntConstantFunArgTest"},
   "elm/UnsafePatternDestructFixedListPatternLetDestructCasesTest":
   {"refuse":
    "refuse_elm_UnsafePatternDestructFixedListPatternLetDestructCasesTest"},
+  "elm/UnsafePatternConsLetDestructTest":
+  {"refuse": "refuse_elm_UnsafePatternConsLetDestructTest"},
+  "elm/UnsafePatternConsLambdaTest":
+  {"refuse": "refuse_elm_UnsafePatternConsLambdaTest"},
+  "elm/UnsafePatternCharConstantLambdaTest":
+  {"refuse": "refuse_elm_UnsafePatternCharConstantLambdaTest"},
   "elm/UnsafePatternAllDestructPatternsEdgeCaseCasesTest":
   {"refuse": "refuse_elm_UnsafePatternAllDestructPatternsEdgeCaseCasesTest"},
   "elm/UnreachableModuleTest":
@@ -113,6 +137,8 @@
   {"refuse": "refuse_elm_TypeMismatchUnitsOnBothSidesTest"},
   "elm/TypeMismatchUnitPatternTest":
   {"refuse": "refuse_elm_TypeMismatchUnitPatternTest"},
+  "elm/TypeMismatchUnitPatternLambdaTest":
+  {"refuse": "refuse_elm_TypeMismatchUnitPatternLambdaTest"},
   "elm/TypeMismatchUnitLeftOfAtLeastTest":
   {"refuse": "refuse_elm_TypeMismatchUnitLeftOfAtLeastTest"},
   "elm/TypeMismatchTypeWhereAnAliasTest":
@@ -141,6 +167,8 @@
   {"refuse": "refuse_elm_TypeMismatchTupleAgainstAnAliasTest"},
   "elm/TypeMismatchTriplesDifferTest":
   {"refuse": "refuse_elm_TypeMismatchTriplesDifferTest"},
+  "elm/TypeMismatchTripleArityPatternTest":
+  {"refuse": "refuse_elm_TypeMismatchTripleArityPatternTest"},
   "elm/TypeMismatchThirdCaseBranchTest":
   {"refuse": "refuse_elm_TypeMismatchThirdCaseBranchTest"},
   "elm/TypeMismatchTailPatternTest":
@@ -171,6 +199,8 @@
   {"refuse": "refuse_elm_TypeMismatchStringLeftOfDivideTest"},
   "elm/TypeMismatchStringLeftOfConsTest":
   {"refuse": "refuse_elm_TypeMismatchStringLeftOfConsTest"},
+  "elm/TypeMismatchStringConstantPatternTest":
+  {"refuse": "refuse_elm_TypeMismatchStringConstantPatternTest"},
   "elm/TypeMismatchStringAppendedToListTest":
   {"refuse": "refuse_elm_TypeMismatchStringAppendedToListTest"},
   "elm/TypeMismatchSelfAppliedArgumentAgainstARigidVarTest":
@@ -237,6 +267,8 @@
   {"refuse": "refuse_elm_TypeMismatchRigidAppendableAddedTest"},
   "elm/TypeMismatchRecordWhereEmptyClosedRecordTest":
   {"refuse": "refuse_elm_TypeMismatchRecordWhereEmptyClosedRecordTest"},
+  "elm/TypeMismatchRecordPatternUnannotatedTest":
+  {"refuse": "refuse_elm_TypeMismatchRecordPatternUnannotatedTest"},
   "elm/TypeMismatchRecordPatternTest":
   {"refuse": "refuse_elm_TypeMismatchRecordPatternTest"},
   "elm/TypeMismatchRecordLeftOfAtMostTest":
@@ -368,6 +400,20 @@
   {"refuse": "refuse_elm_TypeMismatchExtensibleRecordMissingAFieldTest"},
   "elm/TypeMismatchExtensibleRecordGivenAClosedOneTest":
   {"refuse": "refuse_elm_TypeMismatchExtensibleRecordGivenAClosedOneTest"},
+  "elm/TypeMismatchEmptyRecordTypeWiderRecordTest":
+  {"refuse": "refuse_elm_TypeMismatchEmptyRecordTypeWiderRecordTest"},
+  "elm/TypeMismatchEmptyRecordPatternLetFunArgTest":
+  {"refuse": "refuse_elm_TypeMismatchEmptyRecordPatternLetFunArgTest"},
+  "elm/TypeMismatchEmptyRecordPatternLetDestructTest":
+  {"refuse": "refuse_elm_TypeMismatchEmptyRecordPatternLetDestructTest"},
+  "elm/TypeMismatchEmptyRecordPatternLambdaTest":
+  {"refuse": "refuse_elm_TypeMismatchEmptyRecordPatternLambdaTest"},
+  "elm/TypeMismatchEmptyRecordPatternInTupleTest":
+  {"refuse": "refuse_elm_TypeMismatchEmptyRecordPatternInTupleTest"},
+  "elm/TypeMismatchEmptyRecordPatternFunArgTest":
+  {"refuse": "refuse_elm_TypeMismatchEmptyRecordPatternFunArgTest"},
+  "elm/TypeMismatchEmptyRecordPatternCaseTest":
+  {"refuse": "refuse_elm_TypeMismatchEmptyRecordPatternCaseTest"},
   "elm/TypeMismatchDifferentlyNamedFlexVarsTest":
   {"refuse": "refuse_elm_TypeMismatchDifferentlyNamedFlexVarsTest"},
   "elm/TypeMismatchDifferentlyNamedComparableVarsTest":
@@ -396,6 +442,8 @@
   {"refuse": "refuse_elm_TypeMismatchClosedRecordWhereExtensibleTest"},
   "elm/TypeMismatchCharUnderIntTest":
   {"refuse": "refuse_elm_TypeMismatchCharUnderIntTest"},
+  "elm/TypeMismatchCharConstantPatternTest":
+  {"refuse": "refuse_elm_TypeMismatchCharConstantPatternTest"},
   "elm/TypeMismatchCaseAsAnArgumentTest":
   {"refuse": "refuse_elm_TypeMismatchCaseAsAnArgumentTest"},
   "elm/TypeMismatchBoolsComparedTest":
@@ -414,6 +462,8 @@
   {"refuse": "refuse_elm_TypeMismatchBoolLeftOfMinusTest"},
   "elm/TypeMismatchBoolLeftOfAppendTest":
   {"refuse": "refuse_elm_TypeMismatchBoolLeftOfAppendTest"},
+  "elm/TypeMismatchAsPatternTest":
+  {"refuse": "refuse_elm_TypeMismatchAsPatternTest"},
   "elm/TypeMismatchArgumentToAnOperatorFunctionTest":
   {"refuse": "refuse_elm_TypeMismatchArgumentToAnOperatorFunctionTest"},
   "elm/TypeMismatchArgumentToAConstructorTest":
@@ -653,6 +703,104 @@
    "mean": "mean_elm_StringCasePatternCommaTest",
    "legal": "legal_elm_StringCasePatternCommaTest",
    "ident": "ident_elm_StringCasePatternCommaTest"},
+  "elm/StandardUnitPatternLetFunArgTest":
+  {"wcheck": "wcheck_elm_StandardUnitPatternLetFunArgTest",
+   "spec": "spec_elm_StandardUnitPatternLetFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardUnitPatternLetFunArgTest",
+   "legal": "legal_elm_StandardUnitPatternLetFunArgTest",
+   "ident": "ident_elm_StandardUnitPatternLetFunArgTest"},
+  "elm/StandardUnitPatternLetDestructTest":
+  {"wcheck": "wcheck_elm_StandardUnitPatternLetDestructTest",
+   "spec": "spec_elm_StandardUnitPatternLetDestructTest",
+   "native": false,
+   "mean": "mean_elm_StandardUnitPatternLetDestructTest",
+   "legal": "legal_elm_StandardUnitPatternLetDestructTest",
+   "ident": "ident_elm_StandardUnitPatternLetDestructTest"},
+  "elm/StandardUnitPatternFunArgTest":
+  {"wcheck": "wcheck_elm_StandardUnitPatternFunArgTest",
+   "spec": "spec_elm_StandardUnitPatternFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardUnitPatternFunArgTest",
+   "legal": "legal_elm_StandardUnitPatternFunArgTest",
+   "ident": "ident_elm_StandardUnitPatternFunArgTest"},
+  "elm/StandardTuplePatternLetFunArgTest":
+  {"wcheck": "wcheck_elm_StandardTuplePatternLetFunArgTest",
+   "spec": "spec_elm_StandardTuplePatternLetFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardTuplePatternLetFunArgTest",
+   "legal": "legal_elm_StandardTuplePatternLetFunArgTest",
+   "ident": "ident_elm_StandardTuplePatternLetFunArgTest"},
+  "elm/StandardTriplePatternLetFunArgTest":
+  {"wcheck": "wcheck_elm_StandardTriplePatternLetFunArgTest",
+   "spec": "spec_elm_StandardTriplePatternLetFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardTriplePatternLetFunArgTest",
+   "legal": "legal_elm_StandardTriplePatternLetFunArgTest",
+   "ident": "ident_elm_StandardTriplePatternLetFunArgTest"},
+  "elm/StandardTriplePatternLambdaTest":
+  {"wcheck": "wcheck_elm_StandardTriplePatternLambdaTest",
+   "spec": "spec_elm_StandardTriplePatternLambdaTest",
+   "native": false,
+   "mean": "mean_elm_StandardTriplePatternLambdaTest",
+   "legal": "legal_elm_StandardTriplePatternLambdaTest",
+   "ident": "ident_elm_StandardTriplePatternLambdaTest"},
+  "elm/StandardSingleNullaryCtorLetFunArgTest":
+  {"wcheck": "wcheck_elm_StandardSingleNullaryCtorLetFunArgTest",
+   "spec": "spec_elm_StandardSingleNullaryCtorLetFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardSingleNullaryCtorLetFunArgTest",
+   "legal": "legal_elm_StandardSingleNullaryCtorLetFunArgTest",
+   "ident": "ident_elm_StandardSingleNullaryCtorLetFunArgTest"},
+  "elm/StandardSingleNullaryCtorLetDestructTest":
+  {"wcheck": "wcheck_elm_StandardSingleNullaryCtorLetDestructTest",
+   "spec": "spec_elm_StandardSingleNullaryCtorLetDestructTest",
+   "native": false,
+   "mean": "mean_elm_StandardSingleNullaryCtorLetDestructTest",
+   "legal": "legal_elm_StandardSingleNullaryCtorLetDestructTest",
+   "ident": "ident_elm_StandardSingleNullaryCtorLetDestructTest"},
+  "elm/StandardSingleNullaryCtorLambdaTest":
+  {"wcheck": "wcheck_elm_StandardSingleNullaryCtorLambdaTest",
+   "spec": "spec_elm_StandardSingleNullaryCtorLambdaTest",
+   "native": false,
+   "mean": "mean_elm_StandardSingleNullaryCtorLambdaTest",
+   "legal": "legal_elm_StandardSingleNullaryCtorLambdaTest",
+   "ident": "ident_elm_StandardSingleNullaryCtorLambdaTest"},
+  "elm/StandardSingleNullaryCtorFunArgTest":
+  {"wcheck": "wcheck_elm_StandardSingleNullaryCtorFunArgTest",
+   "spec": "spec_elm_StandardSingleNullaryCtorFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardSingleNullaryCtorFunArgTest",
+   "legal": "legal_elm_StandardSingleNullaryCtorFunArgTest",
+   "ident": "ident_elm_StandardSingleNullaryCtorFunArgTest"},
+  "elm/StandardSingleNullaryCtorCaseTest":
+  {"wcheck": "wcheck_elm_StandardSingleNullaryCtorCaseTest",
+   "spec": "spec_elm_StandardSingleNullaryCtorCaseTest",
+   "native": false,
+   "mean": "mean_elm_StandardSingleNullaryCtorCaseTest",
+   "legal": "legal_elm_StandardSingleNullaryCtorCaseTest",
+   "ident": "ident_elm_StandardSingleNullaryCtorCaseTest"},
+  "elm/StandardSingleCtorPatternLambdaTest":
+  {"wcheck": "wcheck_elm_StandardSingleCtorPatternLambdaTest",
+   "spec": "spec_elm_StandardSingleCtorPatternLambdaTest",
+   "native": false,
+   "mean": "mean_elm_StandardSingleCtorPatternLambdaTest",
+   "legal": "legal_elm_StandardSingleCtorPatternLambdaTest",
+   "ident": "ident_elm_StandardSingleCtorPatternLambdaTest"},
+  "elm/StandardParenPatternLetDestructTest":
+  {"wcheck": "wcheck_elm_StandardParenPatternLetDestructTest",
+   "spec": "spec_elm_StandardParenPatternLetDestructTest",
+   "native": false,
+   "mean": "mean_elm_StandardParenPatternLetDestructTest",
+   "legal": "legal_elm_StandardParenPatternLetDestructTest",
+   "ident": "ident_elm_StandardParenPatternLetDestructTest"},
+  "elm/StandardParenPatternFunArgTest":
+  {"wcheck": "wcheck_elm_StandardParenPatternFunArgTest",
+   "spec": "spec_elm_StandardParenPatternFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardParenPatternFunArgTest",
+   "legal": "legal_elm_StandardParenPatternFunArgTest",
+   "ident": "ident_elm_StandardParenPatternFunArgTest"},
   "elm/StandardLetStrictTest":
   {"wcheck": "wcheck_elm_StandardLetStrictTest",
    "spec": "spec_elm_StandardLetStrictTest",
@@ -660,6 +808,48 @@
    "mean": null,
    "legal": "legal_elm_StandardLetStrictTest",
    "ident": "ident_elm_StandardLetStrictTest"},
+  "elm/StandardEmptyRecordPatternWiderRecordTest":
+  {"wcheck": "wcheck_elm_StandardEmptyRecordPatternWiderRecordTest",
+   "spec": "spec_elm_StandardEmptyRecordPatternWiderRecordTest",
+   "native": false,
+   "mean": "mean_elm_StandardEmptyRecordPatternWiderRecordTest",
+   "legal": "legal_elm_StandardEmptyRecordPatternWiderRecordTest",
+   "ident": "ident_elm_StandardEmptyRecordPatternWiderRecordTest"},
+  "elm/StandardEmptyRecordPatternLetFunArgTest":
+  {"wcheck": "wcheck_elm_StandardEmptyRecordPatternLetFunArgTest",
+   "spec": "spec_elm_StandardEmptyRecordPatternLetFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardEmptyRecordPatternLetFunArgTest",
+   "legal": "legal_elm_StandardEmptyRecordPatternLetFunArgTest",
+   "ident": "ident_elm_StandardEmptyRecordPatternLetFunArgTest"},
+  "elm/StandardEmptyRecordPatternLetDestructTest":
+  {"wcheck": "wcheck_elm_StandardEmptyRecordPatternLetDestructTest",
+   "spec": "spec_elm_StandardEmptyRecordPatternLetDestructTest",
+   "native": false,
+   "mean": "mean_elm_StandardEmptyRecordPatternLetDestructTest",
+   "legal": "legal_elm_StandardEmptyRecordPatternLetDestructTest",
+   "ident": "ident_elm_StandardEmptyRecordPatternLetDestructTest"},
+  "elm/StandardEmptyRecordPatternLambdaTest":
+  {"wcheck": "wcheck_elm_StandardEmptyRecordPatternLambdaTest",
+   "spec": "spec_elm_StandardEmptyRecordPatternLambdaTest",
+   "native": false,
+   "mean": "mean_elm_StandardEmptyRecordPatternLambdaTest",
+   "legal": "legal_elm_StandardEmptyRecordPatternLambdaTest",
+   "ident": "ident_elm_StandardEmptyRecordPatternLambdaTest"},
+  "elm/StandardEmptyRecordPatternFunArgTest":
+  {"wcheck": "wcheck_elm_StandardEmptyRecordPatternFunArgTest",
+   "spec": "spec_elm_StandardEmptyRecordPatternFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardEmptyRecordPatternFunArgTest",
+   "legal": "legal_elm_StandardEmptyRecordPatternFunArgTest",
+   "ident": "ident_elm_StandardEmptyRecordPatternFunArgTest"},
+  "elm/StandardEmptyRecordPatternCaseTest":
+  {"wcheck": "wcheck_elm_StandardEmptyRecordPatternCaseTest",
+   "spec": "spec_elm_StandardEmptyRecordPatternCaseTest",
+   "native": false,
+   "mean": "mean_elm_StandardEmptyRecordPatternCaseTest",
+   "legal": "legal_elm_StandardEmptyRecordPatternCaseTest",
+   "ident": "ident_elm_StandardEmptyRecordPatternCaseTest"},
   "elm/StandardCoreEvaluationExamplesTest":
   {"wcheck": "wcheck_elm_StandardCoreEvaluationExamplesTest",
    "spec": "spec_elm_StandardCoreEvaluationExamplesTest",
@@ -667,6 +857,27 @@
    "mean": "mean_elm_StandardCoreEvaluationExamplesTest",
    "legal": "legal_elm_StandardCoreEvaluationExamplesTest",
    "ident": "ident_elm_StandardCoreEvaluationExamplesTest"},
+  "elm/StandardAsPatternLetFunArgTest":
+  {"wcheck": "wcheck_elm_StandardAsPatternLetFunArgTest",
+   "spec": "spec_elm_StandardAsPatternLetFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardAsPatternLetFunArgTest",
+   "legal": "legal_elm_StandardAsPatternLetFunArgTest",
+   "ident": "ident_elm_StandardAsPatternLetFunArgTest"},
+  "elm/StandardAsPatternLambdaTest":
+  {"wcheck": "wcheck_elm_StandardAsPatternLambdaTest",
+   "spec": "spec_elm_StandardAsPatternLambdaTest",
+   "native": false,
+   "mean": "mean_elm_StandardAsPatternLambdaTest",
+   "legal": "legal_elm_StandardAsPatternLambdaTest",
+   "ident": "ident_elm_StandardAsPatternLambdaTest"},
+  "elm/StandardAsPatternFunArgTest":
+  {"wcheck": "wcheck_elm_StandardAsPatternFunArgTest",
+   "spec": "spec_elm_StandardAsPatternFunArgTest",
+   "native": false,
+   "mean": "mean_elm_StandardAsPatternFunArgTest",
+   "legal": "legal_elm_StandardAsPatternFunArgTest",
+   "ident": "ident_elm_StandardAsPatternFunArgTest"},
   "elm/StandardApplicationStrictTest":
   {"wcheck": "wcheck_elm_StandardApplicationStrictTest",
    "spec": "spec_elm_StandardApplicationStrictTest",
@@ -5530,7 +5741,7 @@
    "legal": "legal_elm_core_BasicsClampTest",
    "ident": "ident_elm_core_BasicsClampTest"}},
  "summary":
- "static semantics: 702 legal (689 of one module, 13 of several), 0 without a theorem, 7 by native_decide, 0 conditional on D11",
+ "static semantics: 725 legal (712 of one module, 13 of several), 0 without a theorem, 7 by native_decide, 0 conditional on D11",
  "specNative":
  ["elm/WideClosureSat26Test",
   "elm/WideCtorMixedTest",
@@ -5542,8 +5753,8 @@
  "shards":
  "shards: 70 (29 Ctx_, 0 Legal_, 8 Refusals_, 33 EndToEnd_); no shard imports another but for the Ctx_ files of its tests' imports",
  "refusedSummary":
- "refused: 287 (Stat.not_legal_of_wMainVar_test 1, Stat.not_legal_of_typesFailB 13, Stat.not_legal_of_scopeFailB 6, Stat.not_legal_of_wRefutes Stat.Btest_inv 15, Stat.not_legal_of_coreRefutes 201, Stat.not_legal_of_modsyn 9, Stat.not_legal_of_furtherFailB 9, Stat.not_legal_of_mainFailB 8, Stat.not_legal_of_syn 23, Stat.not_legal_of_imports 2), 0 not refused",
- "refused": 287,
+ "refused: 312 (Stat.not_legal_of_wMainVar_test 1, Stat.not_legal_of_typesFailB 13, Stat.not_legal_of_scopeFailB 6, Stat.not_legal_of_wRefutes Stat.Btest_inv 22, Stat.not_legal_of_coreRefutes 207, Stat.not_legal_of_modsyn 9, Stat.not_legal_of_furtherFailB 21, Stat.not_legal_of_mainFailB 8, Stat.not_legal_of_syn 23, Stat.not_legal_of_imports 2), 0 not refused",
+ "refused": 312,
  "notRefused": [],
  "native":
  ["elm/WideClosureSat26Test",
@@ -5553,9 +5764,9 @@
   "elm/WideRecordDecoder26Test",
   "elm/WideRecordDecoder30Test",
   "elm/WideRecordDecoder70Test"],
- "legal": 702,
+ "legal": 725,
  "generatedBy": "lake exe certify (Certify.lean)",
  "failed": [],
  "endToEnd":
- "end to end: 702 spec_ theorems (0 by native_decide, 7 from a wcheck_ by native_decide), 700 mean_ theorems, 702 ident_ theorems, 0 translated tests skipped",
+ "end to end: 725 spec_ theorems (0 by native_decide, 7 from a wcheck_ by native_decide), 723 mean_ theorems, 725 ident_ theorems, 0 translated tests skipped",
  "conditional": []}

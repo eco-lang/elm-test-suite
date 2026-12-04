@@ -148,6 +148,12 @@ def s_elm_TypeMismatchStringAppendedToListTest : Src.SProgram := Src.canonOrder 
     []
     [Src.val "x" none [] (Src.bin "++" (.list [Src.i 1]) (Src.str "a"))] ]
 
+/-- tests/elm/src/TypeMismatchStringConstantPatternTest.elm -/
+def s_elm_TypeMismatchStringConstantPatternTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchStringConstantPatternTest" [
+  Src.mdl (Src.hdr false "TypeMismatchStringConstantPatternTest" (.all))
+    []
+    [Src.val "testValue" none [] (.caseE (Src.i 1) [(.lit (.str "a"), Src.i 1), (.wild, Src.i 0)])] ]
+
 /-- tests/elm/src/TypeMismatchStringLeftOfConsTest.elm -/
 def s_elm_TypeMismatchStringLeftOfConsTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchStringLeftOfConsTest" [
   Src.mdl (Src.hdr false "TypeMismatchStringLeftOfConsTest" (.all))
@@ -238,6 +244,12 @@ def s_elm_TypeMismatchThirdCaseBranchTest : Src.SProgram := Src.canonOrder <| Sr
     []
     [Src.val "x" none [] (.caseE (Src.i 1) [(.lit (.int 1), Src.str "a"), (.lit (.int 2), Src.str "b"), (.wild, Src.i 2)])] ]
 
+/-- tests/elm/src/TypeMismatchTripleArityPatternTest.elm -/
+def s_elm_TypeMismatchTripleArityPatternTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchTripleArityPatternTest" [
+  Src.mdl (Src.hdr false "TypeMismatchTripleArityPatternTest" (.all))
+    []
+    [Src.val "f" none [.tuple [Src.pv "a", Src.pv "b", Src.pv "c"]] (Src.v "a"), Src.val "testValue" none [] (Src.app (Src.v "f") [.tuple [Src.i 1, Src.i 2]])] ]
+
 /-- tests/elm/src/TypeMismatchTriplesDifferTest.elm -/
 def s_elm_TypeMismatchTriplesDifferTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchTriplesDifferTest" [
   Src.mdl (Src.hdr false "TypeMismatchTriplesDifferTest" (.all))
@@ -270,6 +282,7 @@ def srcShard_SrcElm_TypeMismatchRigidNumberAsF : List (String × Src.SProgram) :
    ("TypeMismatchSelfAppliedArgumentAgainstARigidNumberTest", s_elm_TypeMismatchSelfAppliedArgumentAgainstARigidNumberTest),
    ("TypeMismatchSelfAppliedArgumentAgainstARigidVarTest", s_elm_TypeMismatchSelfAppliedArgumentAgainstARigidVarTest),
    ("TypeMismatchStringAppendedToListTest", s_elm_TypeMismatchStringAppendedToListTest),
+   ("TypeMismatchStringConstantPatternTest", s_elm_TypeMismatchStringConstantPatternTest),
    ("TypeMismatchStringLeftOfConsTest", s_elm_TypeMismatchStringLeftOfConsTest),
    ("TypeMismatchStringLeftOfDivideTest", s_elm_TypeMismatchStringLeftOfDivideTest),
    ("TypeMismatchStringLeftOfIntDivideTest", s_elm_TypeMismatchStringLeftOfIntDivideTest),
@@ -285,6 +298,7 @@ def srcShard_SrcElm_TypeMismatchRigidNumberAsF : List (String × Src.SProgram) :
    ("TypeMismatchStringRightOfTimesTest", s_elm_TypeMismatchStringRightOfTimesTest),
    ("TypeMismatchTailPatternTest", s_elm_TypeMismatchTailPatternTest),
    ("TypeMismatchThirdCaseBranchTest", s_elm_TypeMismatchThirdCaseBranchTest),
+   ("TypeMismatchTripleArityPatternTest", s_elm_TypeMismatchTripleArityPatternTest),
    ("TypeMismatchTriplesDifferTest", s_elm_TypeMismatchTriplesDifferTest)]
 
 end StandardElm

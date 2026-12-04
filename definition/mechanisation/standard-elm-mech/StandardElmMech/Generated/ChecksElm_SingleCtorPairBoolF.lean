@@ -37,7 +37,16 @@ open StandardElm.D
   g_elm_StandardA99RecordPatternSharedVariableTest
   g_elm_StandardA99RecordPatternTwoVariablesTest
   g_elm_StandardApplicationStrictTest
+  g_elm_StandardAsPatternFunArgTest
+  g_elm_StandardAsPatternLambdaTest
+  g_elm_StandardAsPatternLetFunArgTest
   g_elm_StandardCoreEvaluationExamplesTest
+  g_elm_StandardEmptyRecordPatternCaseTest
+  g_elm_StandardEmptyRecordPatternFunArgTest
+  g_elm_StandardEmptyRecordPatternLambdaTest
+  g_elm_StandardEmptyRecordPatternLetDestructTest
+  g_elm_StandardEmptyRecordPatternLetFunArgTest
+  g_elm_StandardEmptyRecordPatternWiderRecordTest
 
 /-- Every port of every program of this shard, its helper modules' included, has a canonical
     payload type (D7). -/

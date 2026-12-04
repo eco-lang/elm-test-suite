@@ -10,7 +10,8 @@
   * are not exhaustive at a reference type τ0 (read from the inference's derivation, which need not
     be trusted) at which they fit with forced heads (RefuseFurtherAgree.lean): every constructor
     pattern of the site is typed by its scheme in the module's context, which the constructor
-    table agrees with (`cOK`), so in every derivation the patterns fit at the type the derivation
+    table agrees with (`cOK`), and every constant pattern is at the literal type its kind forces
+    (`scon_fits`, r:s-atpat-scon), so in every derivation the patterns fit at the type the derivation
     gives them, and Maranget's algorithm answers the same there as at τ0 (`useful_agree`).
 
   Since the module declares no type, every derivation's environment has no type environment, so
@@ -79,7 +80,6 @@ def conOKB (tbl : ConTable) (C0 : Ctx) (lc : LongId) : Bool :=
 
 mutual
 def cOKAt (tbl : ConTable) (C0 : Ctx) : BAtPat → Bool
-  | .scon sc => (denote sc).isNone
   | .con lc => conOKB tbl C0 lc
   | .tuple p1 p2 p3 => cOK tbl C0 p1 && cOK tbl C0 p2 && cOKOpt tbl C0 p3
   | .paren p => cOK tbl C0 p
@@ -281,6 +281,41 @@ theorem genAt_spec {σ : Scheme} {ts : List Ty} {τ : Ty} (h : genAt σ ts τ = 
     exact ⟨S, hS, h.2⟩
   · cases h
 
+/-- norm gives a value in IntRange. -/
+theorem norm_inRange (n : Int) : intMin ≤ norm n ∧ norm n ≤ intMax := by
+  rw [norm]
+  have h1 := Int.emod_nonneg (n + 2 ^ 63) (show (2 : Int) ^ 64 ≠ 0 by decide)
+  have h2 := Int.emod_lt_of_pos (n + 2 ^ 63) (show (0 : Int) < 2 ^ 64 by decide)
+  simp only [intMin, intMax]
+  omega
+
+/-- A constant pattern the checker accepts fits at its type (r:s-atpat-scon): its type is forced,
+    Int for an integer constant (the class num and the side condition leave no other), Char or
+    String for the others, and an integer's value is in IntRange. -/
+theorem scon_fits {tbl : ConTable} {C : Ctx} {sc : Src.SLit} {τ : Ty} (hc : checkAtPat C (.scon sc τ) = true) :
+    fitsB tbl τ (normAtPat (.scon sc τ)) = true := by
+  simp only [checkAtPat, Bool.and_eq_true, decide_eq_true_eq, List.mem_cons, List.not_mem_nil,
+    or_false] at hc
+  obtain ⟨hg, hτ⟩ := hc
+  cases sc with
+  | float _ _ => simp [normAtPat, denote, fitsB]
+  | int n =>
+    have hr := norm_inRange n
+    rcases hτ with rfl | rfl | rfl
+    · simp [normAtPat, denote, fitsB, litKind, Den.kind, Den.inRange, tIntTy, hr.1, hr.2]
+    · exact absurd hg (by simp only [typeOf, litInst]; decide)
+    · exact absurd hg (by simp only [typeOf, litInst]; decide)
+  | char _ =>
+    rcases hτ with rfl | rfl | rfl
+    · exact absurd hg (by simp only [typeOf, litInst]; decide)
+    · simp [normAtPat, denote, fitsB, litKind, Den.kind, Den.inRange, tCharTy, tChar, tInt]
+    · exact absurd hg (by simp only [typeOf, litInst]; decide)
+  | str _ =>
+    rcases hτ with rfl | rfl | rfl
+    · exact absurd hg (by simp only [typeOf, litInst]; decide)
+    · exact absurd hg (by simp only [typeOf, litInst]; decide)
+    · simp [normAtPat, denote, fitsB, litKind, Den.kind, Den.inRange, tStringTy, tString, tChar, tInt]
+
 section fits
 variable (tbl : ConTable) (C0 : Ctx) (hbi : builtinsOKB tbl = true)
 include hbi
@@ -293,9 +328,7 @@ theorem fitsAt : ∀ (a : AAtPat) (C : Ctx), CtxInv C0 C → checkAtPat C a = tr
   | .wild _, _, _, _, _ => by simp [normAtPat, fitsB]
   | .var _ _, _, _, _, _ => by simp [normAtPat, fitsB]
   | .record _ _, _, _, _, _ => by simp [normAtPat, fitsB]
-  | .scon sc _, _, _, _, hok => by
-    simp only [AAtPat.erase, cOKAt, Option.isNone_iff_eq_none] at hok
-    simp [normAtPat, hok, fitsB]
+  | .scon sc τ, _, _, hc, _ => scon_fits hc
   | .con lc inst τ, C, hinv, hc, hok => by
     simp only [checkAtPat] at hc
     split at hc

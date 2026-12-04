@@ -46,6 +46,48 @@ def s_elm_TypeMismatchDifferentlyNamedFlexVarsTest : Src.SProgram := Src.canonOr
     []
     [.custom "A" [] [("A", [])], .custom "B" [] [("B", [])], Src.val "id1" (some (.fn (Src.tv "a") (Src.tv "a"))) [Src.pv "v"] (Src.v "v"), Src.val "id2" (some (.fn (Src.tv "b") (Src.tv "b"))) [Src.pv "v"] (Src.v "v"), Src.val "x" none [] (.list [.tuple [Src.c "A", Src.v "id1"], .tuple [Src.c "B", Src.v "id2"]])] ]
 
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternCaseTest.elm -/
+def s_elm_TypeMismatchEmptyRecordPatternCaseTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchEmptyRecordPatternCaseTest" [
+  Src.mdl (Src.hdr false "TypeMismatchEmptyRecordPatternCaseTest" (.all))
+    []
+    [Src.val "testValue" none [] (.caseE (Src.i 5) [(.record [], Src.str "OK")])] ]
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternFunArgTest.elm -/
+def s_elm_TypeMismatchEmptyRecordPatternFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchEmptyRecordPatternFunArgTest" [
+  Src.mdl (Src.hdr false "TypeMismatchEmptyRecordPatternFunArgTest" (.all))
+    []
+    [Src.val "f" none [.record []] (Src.str "OK"), Src.val "testValue" none [] (Src.app (Src.v "f") [Src.i 5])] ]
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternInTupleTest.elm -/
+def s_elm_TypeMismatchEmptyRecordPatternInTupleTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchEmptyRecordPatternInTupleTest" [
+  Src.mdl (Src.hdr false "TypeMismatchEmptyRecordPatternInTupleTest" (.all))
+    []
+    [Src.val "f" none [.tuple [.record [], Src.pv "x"]] (Src.v "x"), Src.val "testValue" none [] (Src.app (Src.v "f") [.tuple [Src.i 5, Src.str "OK"]])] ]
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternLambdaTest.elm -/
+def s_elm_TypeMismatchEmptyRecordPatternLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchEmptyRecordPatternLambdaTest" [
+  Src.mdl (Src.hdr false "TypeMismatchEmptyRecordPatternLambdaTest" (.all))
+    []
+    [Src.val "testValue" none [] (Src.app (.paren (.lam [.record []] (Src.str "OK"))) [Src.i 5])] ]
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternLetDestructTest.elm -/
+def s_elm_TypeMismatchEmptyRecordPatternLetDestructTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchEmptyRecordPatternLetDestructTest" [
+  Src.mdl (Src.hdr false "TypeMismatchEmptyRecordPatternLetDestructTest" (.all))
+    []
+    [Src.val "testValue" none [] (.letE [.pat (.record []) (Src.i 5)] (Src.str "OK"))] ]
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternLetFunArgTest.elm -/
+def s_elm_TypeMismatchEmptyRecordPatternLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchEmptyRecordPatternLetFunArgTest" [
+  Src.mdl (Src.hdr false "TypeMismatchEmptyRecordPatternLetFunArgTest" (.all))
+    []
+    [Src.val "testValue" none [] (.letE [.fn "g" none [.record []] (Src.str "OK")] (Src.app (Src.v "g") [Src.i 5]))] ]
+
+/-- tests/elm/src/TypeMismatchEmptyRecordTypeWiderRecordTest.elm -/
+def s_elm_TypeMismatchEmptyRecordTypeWiderRecordTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchEmptyRecordTypeWiderRecordTest" [
+  Src.mdl (Src.hdr false "TypeMismatchEmptyRecordTypeWiderRecordTest" (.all))
+    []
+    [Src.val "f" (some (.fn (.record []) (Src.tc "Int" []))) [.record []] (Src.i 1), Src.val "testValue" none [] (Src.app (Src.v "f") [.record [("a", Src.i 2)]])] ]
+
 /-- tests/elm/src/TypeMismatchExtensibleRecordGivenAClosedOneTest.elm -/
 def s_elm_TypeMismatchExtensibleRecordGivenAClosedOneTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchExtensibleRecordGivenAClosedOneTest" [
   Src.mdl (Src.hdr false "TypeMismatchExtensibleRecordGivenAClosedOneTest" (.all))
@@ -253,6 +295,13 @@ def srcShard_SrcElm_TypeMismatchCon : List (String × Src.SProgram) :=
    ("TypeMismatchDestructureTest", s_elm_TypeMismatchDestructureTest),
    ("TypeMismatchDifferentlyNamedComparableVarsTest", s_elm_TypeMismatchDifferentlyNamedComparableVarsTest),
    ("TypeMismatchDifferentlyNamedFlexVarsTest", s_elm_TypeMismatchDifferentlyNamedFlexVarsTest),
+   ("TypeMismatchEmptyRecordPatternCaseTest", s_elm_TypeMismatchEmptyRecordPatternCaseTest),
+   ("TypeMismatchEmptyRecordPatternFunArgTest", s_elm_TypeMismatchEmptyRecordPatternFunArgTest),
+   ("TypeMismatchEmptyRecordPatternInTupleTest", s_elm_TypeMismatchEmptyRecordPatternInTupleTest),
+   ("TypeMismatchEmptyRecordPatternLambdaTest", s_elm_TypeMismatchEmptyRecordPatternLambdaTest),
+   ("TypeMismatchEmptyRecordPatternLetDestructTest", s_elm_TypeMismatchEmptyRecordPatternLetDestructTest),
+   ("TypeMismatchEmptyRecordPatternLetFunArgTest", s_elm_TypeMismatchEmptyRecordPatternLetFunArgTest),
+   ("TypeMismatchEmptyRecordTypeWiderRecordTest", s_elm_TypeMismatchEmptyRecordTypeWiderRecordTest),
    ("TypeMismatchExtensibleRecordGivenAClosedOneTest", s_elm_TypeMismatchExtensibleRecordGivenAClosedOneTest),
    ("TypeMismatchExtensibleRecordMissingAFieldTest", s_elm_TypeMismatchExtensibleRecordMissingAFieldTest),
    ("TypeMismatchFieldAccessUnderIntTest", s_elm_TypeMismatchFieldAccessUnderIntTest),

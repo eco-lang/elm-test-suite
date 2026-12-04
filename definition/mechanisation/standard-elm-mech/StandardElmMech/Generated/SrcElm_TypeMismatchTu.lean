@@ -82,6 +82,12 @@ def s_elm_TypeMismatchUnitLeftOfAtLeastTest : Src.SProgram := Src.canonOrder <| 
     []
     [Src.val "x" none [] (Src.bin ">=" (.unit) (.unit))] ]
 
+/-- tests/elm/src/TypeMismatchUnitPatternLambdaTest.elm -/
+def s_elm_TypeMismatchUnitPatternLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchUnitPatternLambdaTest" [
+  Src.mdl (Src.hdr false "TypeMismatchUnitPatternLambdaTest" (.all))
+    []
+    [Src.val "testValue" none [] (Src.app (.paren (.lam [.unit] (Src.i 1))) [Src.i 5])] ]
+
 /-- tests/elm/src/TypeMismatchUnitPatternTest.elm -/
 def s_elm_TypeMismatchUnitPatternTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchUnitPatternTest" [
   Src.mdl (Src.hdr false "TypeMismatchUnitPatternTest" (.all))
@@ -160,17 +166,89 @@ def s_elm_UnsafePatternAllDestructPatternsEdgeCaseCasesTest : Src.SProgram := Sr
     []
     [Src.val "testValue" none [] (.letE [.pat (.tuple [Src.pv "a", Src.pv "b"]) (.tuple [Src.i 1, Src.i 2]), .pat (.record ["x"]) (.record [("x", Src.i 3)]), .pat (.paren (.cons (Src.pv "h") (Src.pv "t"))) (.list [Src.i 4, Src.i 5]), .pat (.paren (.as (Src.pv "v") "w")) (Src.i 6)] (.list [Src.v "a", Src.v "x", Src.v "h", Src.v "v"]))] ]
 
+/-- tests/elm/src/UnsafePatternCharConstantLambdaTest.elm -/
+def s_elm_UnsafePatternCharConstantLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternCharConstantLambdaTest" [
+  Src.mdl (Src.hdr false "UnsafePatternCharConstantLambdaTest" (.all))
+    []
+    [Src.val "testValue" none [] (Src.app (.paren (.lam [.lit (.char 'a')] (Src.i 1))) [Src.ch 'a'])] ]
+
+/-- tests/elm/src/UnsafePatternConsLambdaTest.elm -/
+def s_elm_UnsafePatternConsLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternConsLambdaTest" [
+  Src.mdl (Src.hdr false "UnsafePatternConsLambdaTest" (.all))
+    []
+    [Src.val "testValue" none [] (Src.app (.paren (.lam [.paren (.cons (Src.pv "h") (.wild))] (Src.v "h"))) [.list [Src.i 1]])] ]
+
+/-- tests/elm/src/UnsafePatternConsLetDestructTest.elm -/
+def s_elm_UnsafePatternConsLetDestructTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternConsLetDestructTest" [
+  Src.mdl (Src.hdr false "UnsafePatternConsLetDestructTest" (.all))
+    []
+    [Src.val "testValue" none [] (.letE [.pat (.paren (.cons (Src.pv "h") (.wild))) (.list [Src.i 1])] (Src.v "h"))] ]
+
 /-- tests/elm/src/UnsafePatternDestructFixedListPatternLetDestructCasesTest.elm -/
 def s_elm_UnsafePatternDestructFixedListPatternLetDestructCasesTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternDestructFixedListPatternLetDestructCasesTest" [
   Src.mdl (Src.hdr false "UnsafePatternDestructFixedListPatternLetDestructCasesTest" (.all))
     []
     [Src.val "testValue" none [] (.letE [.pat (.list [Src.pv "a", Src.pv "b"]) (.list [Src.i 1, Src.i 2])] (.tuple [Src.v "a", Src.v "b"]))] ]
 
+/-- tests/elm/src/UnsafePatternIntConstantFunArgTest.elm -/
+def s_elm_UnsafePatternIntConstantFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternIntConstantFunArgTest" [
+  Src.mdl (Src.hdr false "UnsafePatternIntConstantFunArgTest" (.all))
+    []
+    [Src.val "f" none [.lit (.int 0)] (Src.i 1), Src.val "testValue" none [] (Src.app (Src.v "f") [Src.i 0])] ]
+
+/-- tests/elm/src/UnsafePatternListLiteralFunArgTest.elm -/
+def s_elm_UnsafePatternListLiteralFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternListLiteralFunArgTest" [
+  Src.mdl (Src.hdr false "UnsafePatternListLiteralFunArgTest" (.all))
+    []
+    [Src.val "f" none [.list [Src.pv "a"]] (Src.v "a"), Src.val "testValue" none [] (Src.app (Src.v "f") [.list [Src.i 1]])] ]
+
 /-- tests/elm/src/UnsafePatternMixedNestedAliasesAsPatternCasesTest.elm -/
 def s_elm_UnsafePatternMixedNestedAliasesAsPatternCasesTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternMixedNestedAliasesAsPatternCasesTest" [
   Src.mdl (Src.hdr false "UnsafePatternMixedNestedAliasesAsPatternCasesTest" (.all))
     []
     [Src.val "mixed" none [.paren (.as (.tuple [.record ["x"], .as (.paren (.cons (Src.pv "h") (.wild))) "list"]) "all")] (Src.v "all"), Src.val "testValue" none [] (Src.app (Src.v "mixed") [.tuple [.record [("x", Src.i 1)], .list [Src.i 1, Src.i 2]]])] ]
+
+/-- tests/elm/src/UnsafePatternMultiCtorFunArgTest.elm -/
+def s_elm_UnsafePatternMultiCtorFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternMultiCtorFunArgTest" [
+  Src.mdl (Src.hdr false "UnsafePatternMultiCtorFunArgTest" (.all))
+    []
+    [Src.val "f" none [.paren (Src.pc "Just" [Src.pv "x"])] (Src.v "x"), Src.val "testValue" none [] (Src.app (Src.v "f") [.paren (Src.app (Src.c "Just") [Src.i 1])])] ]
+
+/-- tests/elm/src/UnsafePatternMultiCtorLambdaTest.elm -/
+def s_elm_UnsafePatternMultiCtorLambdaTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternMultiCtorLambdaTest" [
+  Src.mdl (Src.hdr false "UnsafePatternMultiCtorLambdaTest" (.all))
+    []
+    [Src.val "testValue" none [] (Src.app (.paren (.lam [.paren (Src.pc "Just" [Src.pv "x"])] (Src.v "x"))) [.paren (Src.app (Src.c "Just") [Src.i 1])])] ]
+
+/-- tests/elm/src/UnsafePatternMultiCtorLetFunArgTest.elm -/
+def s_elm_UnsafePatternMultiCtorLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternMultiCtorLetFunArgTest" [
+  Src.mdl (Src.hdr false "UnsafePatternMultiCtorLetFunArgTest" (.all))
+    []
+    [Src.val "testValue" none [] (.letE [.fn "g" none [.paren (Src.pc "Just" [Src.pv "x"])] (Src.v "x")] (Src.app (Src.v "g") [.paren (Src.app (Src.c "Just") [Src.i 1])]))] ]
+
+/-- tests/elm/src/UnsafePatternMultiCtorNullaryLetDestructTest.elm -/
+def s_elm_UnsafePatternMultiCtorNullaryLetDestructTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternMultiCtorNullaryLetDestructTest" [
+  Src.mdl (Src.hdr false "UnsafePatternMultiCtorNullaryLetDestructTest" (.all))
+    []
+    [Src.val "m" (some (Src.tc "Maybe" [Src.tc "Int" []])) [] (Src.c "Nothing"), Src.val "testValue" none [] (.letE [.pat (Src.pc "Nothing" []) (Src.v "m")] (Src.i 1))] ]
+
+/-- tests/elm/src/UnsafePatternNilFunArgTest.elm -/
+def s_elm_UnsafePatternNilFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternNilFunArgTest" [
+  Src.mdl (Src.hdr false "UnsafePatternNilFunArgTest" (.all))
+    []
+    [Src.val "f" none [.list []] (Src.i 0), Src.val "testValue" none [] (Src.app (Src.v "f") [.list []])] ]
+
+/-- tests/elm/src/UnsafePatternNilLetFunArgTest.elm -/
+def s_elm_UnsafePatternNilLetFunArgTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternNilLetFunArgTest" [
+  Src.mdl (Src.hdr false "UnsafePatternNilLetFunArgTest" (.all))
+    []
+    [Src.val "testValue" none [] (.letE [.fn "g" none [.list []] (Src.i 0)] (Src.app (Src.v "g") [.list []]))] ]
+
+/-- tests/elm/src/UnsafePatternStringConstantLetDestructTest.elm -/
+def s_elm_UnsafePatternStringConstantLetDestructTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternStringConstantLetDestructTest" [
+  Src.mdl (Src.hdr false "UnsafePatternStringConstantLetDestructTest" (.all))
+    []
+    [Src.val "testValue" none [] (.letE [.pat (.lit (.str "a")) (Src.str "a")] (Src.i 1))] ]
 
 /-- tests/elm/src/UnsafePatternTripleNestedPatternsPatternArgCasesTest.elm -/
 def s_elm_UnsafePatternTripleNestedPatternsPatternArgCasesTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "UnsafePatternTripleNestedPatternsPatternArgCasesTest" [
@@ -235,6 +313,7 @@ def srcShard_SrcElm_TypeMismatchTu : List (String × Src.SProgram) :=
    ("TypeMismatchTypeUnderAnExposingListTest", s_elm_TypeMismatchTypeUnderAnExposingListTest),
    ("TypeMismatchTypeWhereAnAliasTest", s_elm_TypeMismatchTypeWhereAnAliasTest),
    ("TypeMismatchUnitLeftOfAtLeastTest", s_elm_TypeMismatchUnitLeftOfAtLeastTest),
+   ("TypeMismatchUnitPatternLambdaTest", s_elm_TypeMismatchUnitPatternLambdaTest),
    ("TypeMismatchUnitPatternTest", s_elm_TypeMismatchUnitPatternTest),
    ("TypeMismatchUnitsOnBothSidesTest", s_elm_TypeMismatchUnitsOnBothSidesTest),
    ("TypeMismatchUnknownTypeAgainstANumberTest", s_elm_TypeMismatchUnknownTypeAgainstANumberTest),
@@ -248,8 +327,20 @@ def srcShard_SrcElm_TypeMismatchTu : List (String × Src.SProgram) :=
    ("TypeParameterTwiceTest", s_elm_TypeParameterTwiceTest),
    ("UnreachableModuleTest", s_elm_UnreachableModuleTest),
    ("UnsafePatternAllDestructPatternsEdgeCaseCasesTest", s_elm_UnsafePatternAllDestructPatternsEdgeCaseCasesTest),
+   ("UnsafePatternCharConstantLambdaTest", s_elm_UnsafePatternCharConstantLambdaTest),
+   ("UnsafePatternConsLambdaTest", s_elm_UnsafePatternConsLambdaTest),
+   ("UnsafePatternConsLetDestructTest", s_elm_UnsafePatternConsLetDestructTest),
    ("UnsafePatternDestructFixedListPatternLetDestructCasesTest", s_elm_UnsafePatternDestructFixedListPatternLetDestructCasesTest),
+   ("UnsafePatternIntConstantFunArgTest", s_elm_UnsafePatternIntConstantFunArgTest),
+   ("UnsafePatternListLiteralFunArgTest", s_elm_UnsafePatternListLiteralFunArgTest),
    ("UnsafePatternMixedNestedAliasesAsPatternCasesTest", s_elm_UnsafePatternMixedNestedAliasesAsPatternCasesTest),
+   ("UnsafePatternMultiCtorFunArgTest", s_elm_UnsafePatternMultiCtorFunArgTest),
+   ("UnsafePatternMultiCtorLambdaTest", s_elm_UnsafePatternMultiCtorLambdaTest),
+   ("UnsafePatternMultiCtorLetFunArgTest", s_elm_UnsafePatternMultiCtorLetFunArgTest),
+   ("UnsafePatternMultiCtorNullaryLetDestructTest", s_elm_UnsafePatternMultiCtorNullaryLetDestructTest),
+   ("UnsafePatternNilFunArgTest", s_elm_UnsafePatternNilFunArgTest),
+   ("UnsafePatternNilLetFunArgTest", s_elm_UnsafePatternNilLetFunArgTest),
+   ("UnsafePatternStringConstantLetDestructTest", s_elm_UnsafePatternStringConstantLetDestructTest),
    ("UnsafePatternTripleNestedPatternsPatternArgCasesTest", s_elm_UnsafePatternTripleNestedPatternsPatternArgCasesTest),
    ("UserBoolNamedCtorTest", s_elm_UserBoolNamedCtorTest),
    ("WideClosureSat26Test", s_elm_WideClosureSat26Test),

@@ -15963,6 +15963,93 @@
     },
     {
       "project": "elm",
+      "name": "StandardAsPatternFunArgTest",
+      "sha256": "846ba7bccdf5e8620c48d41b734a4c4bf752e828050d65b24dfa18f027aed1ed",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardAsPatternFunArgTest.elm",
+          "sha256": "846ba7bccdf5e8620c48d41b734a4c4bf752e828050d65b24dfa18f027aed1ed"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardAsPatternFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardAsPatternFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardAsPatternFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "library": [
+        "Tuple.first"
+      ],
+      "lean": "/-- tests/elm/src/StandardAsPatternFunArgTest.elm -/\ndef g_elm_StandardAsPatternFunArgTest : Program := {\n  name := \"StandardAsPatternFunArgTest\", source := \"tests/elm/src\",\n  library := [\"Tuple.first\"],\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"f\" [.paren (.as (P (ptup2 (P (pv \"a\")) (P (pv \"b\")))) \"p\")] (bin \"+\" (bin \"+\" (v \"a\") (v \"b\")) (ap (qv \"Tuple\" \"first\") [v \"p\"])),\n    .fn \"testValue\" [] (ap (v \"f\") [tup2 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2)))]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 4\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardAsPatternLambdaTest",
+      "sha256": "cfefef402606713ef661e3c71db28ede642ba5ddaa2b01074aead8b561528d71",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardAsPatternLambdaTest.elm",
+          "sha256": "cfefef402606713ef661e3c71db28ede642ba5ddaa2b01074aead8b561528d71"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardAsPatternLambdaTest",
+        "modules": [
+          "tests/elm/src/StandardAsPatternLambdaTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardAsPatternLambdaTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "library": [
+        "Tuple.first"
+      ],
+      "lean": "/-- tests/elm/src/StandardAsPatternLambdaTest.elm -/\ndef g_elm_StandardAsPatternLambdaTest : Program := {\n  name := \"StandardAsPatternLambdaTest\", source := \"tests/elm/src\",\n  library := [\"Tuple.first\"],\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (ap (.atexp (.paren (lams [.paren (.as (P (ptup2 (P (pv \"a\")) (P (pv \"b\")))) \"p\")] (bin \"+\" (bin \"+\" (v \"a\") (v \"b\")) (ap (qv \"Tuple\" \"first\") [v \"p\"]))))) [tup2 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2)))]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 4\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardAsPatternLetFunArgTest",
+      "sha256": "274620831ee47c48f474855b2fd17759b26b114277aefdf76a87b6b9b7c4b730",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardAsPatternLetFunArgTest.elm",
+          "sha256": "274620831ee47c48f474855b2fd17759b26b114277aefdf76a87b6b9b7c4b730"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardAsPatternLetFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardAsPatternLetFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardAsPatternLetFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "library": [
+        "Tuple.second"
+      ],
+      "lean": "/-- tests/elm/src/StandardAsPatternLetFunArgTest.elm -/\ndef g_elm_StandardAsPatternLetFunArgTest : Program := {\n  name := \"StandardAsPatternLetFunArgTest\", source := \"tests/elm/src\",\n  library := [\"Tuple.second\"],\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.fn \"g\" [.paren (.as (P (ptup2 (P (pv \"a\")) (P (pv \"b\")))) \"p\")] (bin \"+\" (bin \"+\" (v \"a\") (v \"b\")) (ap (qv \"Tuple\" \"second\") [v \"p\"]))] (ap (v \"g\") [tup2 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2)))])),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 5\" .float ] }"
+    },
+    {
+      "project": "elm",
       "name": "StandardCoreEvaluationExamplesTest",
       "sha256": "187bef140e6eea8c0c7a6653b4fe06c122d58cd4211009539d861fee45beddef",
       "sources": [
@@ -15989,6 +16076,162 @@
     },
     {
       "project": "elm",
+      "name": "StandardEmptyRecordPatternCaseTest",
+      "sha256": "ce50083269fed5e47acf7384caba687e4187106484ac3b41c678560d53df6c63",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternCaseTest.elm",
+          "sha256": "ce50083269fed5e47acf7384caba687e4187106484ac3b41c678560d53df6c63"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardEmptyRecordPatternCaseTest",
+        "modules": [
+          "tests/elm/src/StandardEmptyRecordPatternCaseTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardEmptyRecordPatternCaseTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardEmptyRecordPatternCaseTest.elm -/\ndef g_elm_StandardEmptyRecordPatternCaseTest : Program := {\n  name := \"StandardEmptyRecordPatternCaseTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (caseOf (recE [(\"a\", .atexp (.scon (.intF 2)))]) [(P (precord []), .atexp (.scon (.intF 1)))]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternFunArgTest",
+      "sha256": "25d7fd38c49528c291a10dc56b55a4ca43554eb15eb460a91a3b6b4589c13f1a",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternFunArgTest.elm",
+          "sha256": "25d7fd38c49528c291a10dc56b55a4ca43554eb15eb460a91a3b6b4589c13f1a"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardEmptyRecordPatternFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardEmptyRecordPatternFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardEmptyRecordPatternFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardEmptyRecordPatternFunArgTest.elm -/\ndef g_elm_StandardEmptyRecordPatternFunArgTest : Program := {\n  name := \"StandardEmptyRecordPatternFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"f\" [precord []] (.atexp (.scon (.intF 1))),\n    .fn \"testValue\" [] (ap (v \"f\") [recE []]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternLambdaTest",
+      "sha256": "890072b8c871d0560498e996925554cd46caec0ceacd9b9a7be75bea8c464dac",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternLambdaTest.elm",
+          "sha256": "890072b8c871d0560498e996925554cd46caec0ceacd9b9a7be75bea8c464dac"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardEmptyRecordPatternLambdaTest",
+        "modules": [
+          "tests/elm/src/StandardEmptyRecordPatternLambdaTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardEmptyRecordPatternLambdaTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardEmptyRecordPatternLambdaTest.elm -/\ndef g_elm_StandardEmptyRecordPatternLambdaTest : Program := {\n  name := \"StandardEmptyRecordPatternLambdaTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (ap (.atexp (.paren (lams [precord []] (.atexp (.scon (.intF 1)))))) [recE []]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternLetDestructTest",
+      "sha256": "cac35f2395425d797fe17e2487d72c9ec2e294ce2a7295bd83a775df2278c656",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternLetDestructTest.elm",
+          "sha256": "cac35f2395425d797fe17e2487d72c9ec2e294ce2a7295bd83a775df2278c656"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardEmptyRecordPatternLetDestructTest",
+        "modules": [
+          "tests/elm/src/StandardEmptyRecordPatternLetDestructTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardEmptyRecordPatternLetDestructTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardEmptyRecordPatternLetDestructTest.elm -/\ndef g_elm_StandardEmptyRecordPatternLetDestructTest : Program := {\n  name := \"StandardEmptyRecordPatternLetDestructTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.pat (precord []) (recE [(\"a\", .atexp (.scon (.intF 2)))])] (.atexp (.scon (.intF 1)))),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternLetFunArgTest",
+      "sha256": "783e9a67334e97d5bde2f11844fd13b6ab24e42c541f21350997499ba193b69a",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternLetFunArgTest.elm",
+          "sha256": "783e9a67334e97d5bde2f11844fd13b6ab24e42c541f21350997499ba193b69a"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardEmptyRecordPatternLetFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardEmptyRecordPatternLetFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardEmptyRecordPatternLetFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardEmptyRecordPatternLetFunArgTest.elm -/\ndef g_elm_StandardEmptyRecordPatternLetFunArgTest : Program := {\n  name := \"StandardEmptyRecordPatternLetFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.fn \"g\" [precord []] (.atexp (.scon (.intF 1)))] (ap (v \"g\") [recE [(\"a\", .atexp (.scon (.intF 2)))]])),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternWiderRecordTest",
+      "sha256": "ba406112010f5666197570cc14ab979e553abbda863be4d0aa3d35128a4c4bbd",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternWiderRecordTest.elm",
+          "sha256": "ba406112010f5666197570cc14ab979e553abbda863be4d0aa3d35128a4c4bbd"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardEmptyRecordPatternWiderRecordTest",
+        "modules": [
+          "tests/elm/src/StandardEmptyRecordPatternWiderRecordTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_SingleCtorPairBoolF",
+      "def": "g_elm_StandardEmptyRecordPatternWiderRecordTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardEmptyRecordPatternWiderRecordTest.elm -/\ndef g_elm_StandardEmptyRecordPatternWiderRecordTest : Program := {\n  name := \"StandardEmptyRecordPatternWiderRecordTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"f\" [precord []] (.atexp (.scon (.intF 1))),\n    .fn \"testValue\" [] (ap (v \"f\") [recE [(\"a\", .atexp (.scon (.intF 2)))]]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
       "name": "StandardLetStrictTest",
       "sha256": "609ad089cdcbe249eaee5cfb18cf1fb12a2e4f952b8e6d76fab4d000ea0e93f2",
       "sources": [
@@ -16012,6 +16255,370 @@
       "kind": "view",
       "native": false,
       "lean": "/-- tests/elm/src/StandardLetStrictTest.elm -/\ndef g_elm_StandardLetStrictTest : Program := {\n  name := \"StandardLetStrictTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", none⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"before\", .atexp .unit]), .pat pw (ap (qv \"Debug\" \"log\") [str \"let strict\", .atexp (.paren (letDefs [.pat pw (ap (qv \"Debug\" \"todo\") [str \"x\"])] (.atexp (.scon (.intF 1)))))])] (ap (qv \"Html\" \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"before: ()\" .data,\n    chk .not_ \"let strict:\" .data ],\n  meaning := false }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardParenPatternFunArgTest",
+      "sha256": "8ebaa37118e355a748c4dc1d1dd7e439a7d398f8c799726c95fc77b2e00d477d",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardParenPatternFunArgTest.elm",
+          "sha256": "8ebaa37118e355a748c4dc1d1dd7e439a7d398f8c799726c95fc77b2e00d477d"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardParenPatternFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardParenPatternFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardParenPatternFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardParenPatternFunArgTest.elm -/\ndef g_elm_StandardParenPatternFunArgTest : Program := {\n  name := \"StandardParenPatternFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"f\" [.paren (P (pv \"x\"))] (bin \"+\" (v \"x\") (.atexp (.scon (.intF 1)))),\n    .fn \"testValue\" [] (ap (v \"f\") [.atexp (.scon (.intF 1))]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 2\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardParenPatternLetDestructTest",
+      "sha256": "a9378927883fe1ad9068fdeee4fb1017350fe7292fc95216c9fba033a30e15a2",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardParenPatternLetDestructTest.elm",
+          "sha256": "a9378927883fe1ad9068fdeee4fb1017350fe7292fc95216c9fba033a30e15a2"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardParenPatternLetDestructTest",
+        "modules": [
+          "tests/elm/src/StandardParenPatternLetDestructTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardParenPatternLetDestructTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardParenPatternLetDestructTest.elm -/\ndef g_elm_StandardParenPatternLetDestructTest : Program := {\n  name := \"StandardParenPatternLetDestructTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.pat (.paren (P (pv \"x\"))) (.atexp (.scon (.intF 1)))] (bin \"+\" (v \"x\") (.atexp (.scon (.intF 1))))),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 2\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleCtorPatternLambdaTest",
+      "sha256": "955878b119d8d7f96097cb3792c7e07a58c06040b8cb684703ef683cb99ee8c0",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardSingleCtorPatternLambdaTest.elm",
+          "sha256": "955878b119d8d7f96097cb3792c7e07a58c06040b8cb684703ef683cb99ee8c0"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardSingleCtorPatternLambdaTest",
+        "modules": [
+          "tests/elm/src/StandardSingleCtorPatternLambdaTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardSingleCtorPatternLambdaTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardSingleCtorPatternLambdaTest.elm -/\ndef g_elm_StandardSingleCtorPatternLambdaTest : Program := {\n  name := \"StandardSingleCtorPatternLambdaTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [(\"Box\", [(\"Box\", 1)])],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (ap (.atexp (.paren (lams [.paren (pcon \"Box\" [pv \"x\"])] (v \"x\")))) [.atexp (.paren (ap (c \"Box\") [i 7]))]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 7\" .int ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorCaseTest",
+      "sha256": "c7b84722146754aa91f768360e665ccbff3ededc38c8dfc501ef51355db12bc0",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorCaseTest.elm",
+          "sha256": "c7b84722146754aa91f768360e665ccbff3ededc38c8dfc501ef51355db12bc0"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardSingleNullaryCtorCaseTest",
+        "modules": [
+          "tests/elm/src/StandardSingleNullaryCtorCaseTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardSingleNullaryCtorCaseTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardSingleNullaryCtorCaseTest.elm -/\ndef g_elm_StandardSingleNullaryCtorCaseTest : Program := {\n  name := \"StandardSingleNullaryCtorCaseTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [(\"U\", [(\"U\", 0)])],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (caseOf (c \"U\") [(P (pcA \"U\"), .atexp (.scon (.intF 1)))]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorFunArgTest",
+      "sha256": "35a1605b12d57727c5294a2f907464b4996d14fe7cd87ca08a565c402e72c250",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm",
+          "sha256": "35a1605b12d57727c5294a2f907464b4996d14fe7cd87ca08a565c402e72c250"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardSingleNullaryCtorFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardSingleNullaryCtorFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm -/\ndef g_elm_StandardSingleNullaryCtorFunArgTest : Program := {\n  name := \"StandardSingleNullaryCtorFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [(\"U\", [(\"U\", 0)])],\n  aliases := [],\n  defs := [\n    .fn \"f\" [pcA \"U\"] (.atexp (.scon (.intF 1))),\n    .fn \"testValue\" [] (ap (v \"f\") [c \"U\"]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorLambdaTest",
+      "sha256": "bb8b6bfb2051dd42639ef88d2378b9ac1e4a75a4573dabd3d85eb52cf9c7f965",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm",
+          "sha256": "bb8b6bfb2051dd42639ef88d2378b9ac1e4a75a4573dabd3d85eb52cf9c7f965"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardSingleNullaryCtorLambdaTest",
+        "modules": [
+          "tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardSingleNullaryCtorLambdaTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm -/\ndef g_elm_StandardSingleNullaryCtorLambdaTest : Program := {\n  name := \"StandardSingleNullaryCtorLambdaTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [(\"U\", [(\"U\", 0)])],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (ap (.atexp (.paren (lams [pcA \"U\"] (.atexp (.scon (.intF 1)))))) [c \"U\"]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorLetDestructTest",
+      "sha256": "73db7a9ecc195598ddefd302b83b49ff485ae977031d2c4cbd3ac6cf54acf9b7",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm",
+          "sha256": "73db7a9ecc195598ddefd302b83b49ff485ae977031d2c4cbd3ac6cf54acf9b7"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardSingleNullaryCtorLetDestructTest",
+        "modules": [
+          "tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardSingleNullaryCtorLetDestructTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm -/\ndef g_elm_StandardSingleNullaryCtorLetDestructTest : Program := {\n  name := \"StandardSingleNullaryCtorLetDestructTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [(\"U\", [(\"U\", 0)])],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.pat (pcA \"U\") (c \"U\")] (.atexp (.scon (.intF 1)))),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorLetFunArgTest",
+      "sha256": "2dcf0616f98f5e73738372cd38fd45be13564976621a421d6a0c6c7cc44f0f3e",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm",
+          "sha256": "2dcf0616f98f5e73738372cd38fd45be13564976621a421d6a0c6c7cc44f0f3e"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardSingleNullaryCtorLetFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardSingleNullaryCtorLetFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm -/\ndef g_elm_StandardSingleNullaryCtorLetFunArgTest : Program := {\n  name := \"StandardSingleNullaryCtorLetFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [(\"U\", [(\"U\", 0)])],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.fn \"g\" [pcA \"U\"] (.atexp (.scon (.intF 1)))] (ap (v \"g\") [c \"U\"])),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardTriplePatternLambdaTest",
+      "sha256": "bad07abc9826a055cf9fe26829ed0214759291b2cf15362b312610159e78d6d3",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardTriplePatternLambdaTest.elm",
+          "sha256": "bad07abc9826a055cf9fe26829ed0214759291b2cf15362b312610159e78d6d3"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardTriplePatternLambdaTest",
+        "modules": [
+          "tests/elm/src/StandardTriplePatternLambdaTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardTriplePatternLambdaTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardTriplePatternLambdaTest.elm -/\ndef g_elm_StandardTriplePatternLambdaTest : Program := {\n  name := \"StandardTriplePatternLambdaTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (ap (.atexp (.paren (lams [ptup3 (P (pv \"a\")) (P (pv \"b\")) (P (pv \"c\"))] (bin \"+\" (bin \"+\" (v \"a\") (v \"b\")) (v \"c\"))))) [tup3 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2))) (.atexp (.scon (.intF 3)))]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 6\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardTriplePatternLetFunArgTest",
+      "sha256": "38b73de53c23736cb9854fa4ed3ec8db8e6ea94add5eb10d9e9463b5a3284046",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardTriplePatternLetFunArgTest.elm",
+          "sha256": "38b73de53c23736cb9854fa4ed3ec8db8e6ea94add5eb10d9e9463b5a3284046"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardTriplePatternLetFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardTriplePatternLetFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardTriplePatternLetFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardTriplePatternLetFunArgTest.elm -/\ndef g_elm_StandardTriplePatternLetFunArgTest : Program := {\n  name := \"StandardTriplePatternLetFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.fn \"g\" [ptup3 (P (pv \"a\")) (P (pv \"b\")) (P (pv \"c\"))] (bin \"+\" (bin \"+\" (v \"a\") (v \"b\")) (v \"c\"))] (ap (v \"g\") [tup3 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2))) (.atexp (.scon (.intF 3)))])),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 6\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardTuplePatternLetFunArgTest",
+      "sha256": "57e543630d93836f1e16ac9a1c6382f3400b60ebf53b0fc6d309e7c42c5e731d",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardTuplePatternLetFunArgTest.elm",
+          "sha256": "57e543630d93836f1e16ac9a1c6382f3400b60ebf53b0fc6d309e7c42c5e731d"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardTuplePatternLetFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardTuplePatternLetFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardTuplePatternLetFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardTuplePatternLetFunArgTest.elm -/\ndef g_elm_StandardTuplePatternLetFunArgTest : Program := {\n  name := \"StandardTuplePatternLetFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.fn \"g\" [ptup2 (P (pv \"a\")) (P (pv \"b\"))] (bin \"+\" (v \"a\") (v \"b\"))] (ap (v \"g\") [tup2 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2)))])),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 3\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardUnitPatternFunArgTest",
+      "sha256": "57d919e0259949b014c942494c2807c5f9be44e7d28c598e2da57ec3ee99da27",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardUnitPatternFunArgTest.elm",
+          "sha256": "57d919e0259949b014c942494c2807c5f9be44e7d28c598e2da57ec3ee99da27"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardUnitPatternFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardUnitPatternFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardUnitPatternFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardUnitPatternFunArgTest.elm -/\ndef g_elm_StandardUnitPatternFunArgTest : Program := {\n  name := \"StandardUnitPatternFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"f\" [.unit] (.atexp (.scon (.intF 1))),\n    .fn \"testValue\" [] (ap (v \"f\") [.atexp .unit]),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardUnitPatternLetDestructTest",
+      "sha256": "f4ec521bbcf6e9417738c115be2923e5bc30d111ce0e66b8a0bc74e9c8b8a143",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardUnitPatternLetDestructTest.elm",
+          "sha256": "f4ec521bbcf6e9417738c115be2923e5bc30d111ce0e66b8a0bc74e9c8b8a143"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardUnitPatternLetDestructTest",
+        "modules": [
+          "tests/elm/src/StandardUnitPatternLetDestructTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardUnitPatternLetDestructTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardUnitPatternLetDestructTest.elm -/\ndef g_elm_StandardUnitPatternLetDestructTest : Program := {\n  name := \"StandardUnitPatternLetDestructTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.pat .unit (.atexp .unit)] (.atexp (.scon (.intF 1)))),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
+    },
+    {
+      "project": "elm",
+      "name": "StandardUnitPatternLetFunArgTest",
+      "sha256": "4a3a7a172582c4933150b67e8751a3d4225d55263123bef8b7d92c3c090746cb",
+      "sources": [
+        {
+          "path": "tests/elm/src/StandardUnitPatternLetFunArgTest.elm",
+          "sha256": "4a3a7a172582c4933150b67e8751a3d4225d55263123bef8b7d92c3c090746cb"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_StandardA9",
+        "def": "s_elm_StandardUnitPatternLetFunArgTest",
+        "modules": [
+          "tests/elm/src/StandardUnitPatternLetFunArgTest.elm"
+        ]
+      },
+      "status": "translated",
+      "shard": "Elm_StandardL",
+      "def": "g_elm_StandardUnitPatternLetFunArgTest",
+      "checks": 1,
+      "kind": "view",
+      "native": false,
+      "lean": "/-- tests/elm/src/StandardUnitPatternLetFunArgTest.elm -/\ndef g_elm_StandardUnitPatternLetFunArgTest : Program := {\n  name := \"StandardUnitPatternLetFunArgTest\", source := \"tests/elm/src\",\n  exposing := (.items [.var \"main\"]), imports := [⟨\"Html\", \"Html\", some (.items [.var \"text\"])⟩],\n  types := [],\n  aliases := [],\n  defs := [\n    .fn \"testValue\" [] (letDefs [.fn \"g\" [.unit] (.atexp (.scon (.intF 1)))] (ap (v \"g\") [.atexp .unit])),\n    .fn \"main\" [] (letDefs [.pat pw (ap (qv \"Debug\" \"log\") [str \"testValue\", v \"testValue\"])] (ap (v \"text\") [str \"done\"])) ],\n  checks := [\n    chk .check \"testValue: 1\" .float ] }"
     },
     {
       "project": "elm",
@@ -17280,6 +17887,27 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchAsPatternTest",
+      "sha256": "c086fefcee0013807adf7f03318f723c0558df9c233a41739d66f7c279e245b7",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchAsPatternTest.elm",
+          "sha256": "c086fefcee0013807adf7f03318f723c0558df9c233a41739d66f7c279e245b7"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TooManyArgsTooManyArgumentsToAN",
+        "def": "s_elm_TypeMismatchAsPatternTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchAsPatternTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchBoolLeftOfAppendTest",
       "sha256": "9f7bd2d40c7e4aaf30ffa50bf2fff24fe51a5646ffcca1fed469cf68186add87",
       "sources": [
@@ -17462,6 +18090,27 @@
         "def": "s_elm_TypeMismatchCaseAsAnArgumentTest",
         "modules": [
           "tests/elm/src/TypeMismatchCaseAsAnArgumentTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchCharConstantPatternTest",
+      "sha256": "91b0d57f3b7cfbf9105b34ec4a127e4ac8609c64c948915444c20a1cdcebec61",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchCharConstantPatternTest.elm",
+          "sha256": "91b0d57f3b7cfbf9105b34ec4a127e4ac8609c64c948915444c20a1cdcebec61"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TooManyArgsTooManyArgumentsToAN",
+        "def": "s_elm_TypeMismatchCharConstantPatternTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchCharConstantPatternTest.elm"
         ]
       },
       "status": "refused",
@@ -17756,6 +18405,153 @@
         "def": "s_elm_TypeMismatchDifferentlyNamedFlexVarsTest",
         "modules": [
           "tests/elm/src/TypeMismatchDifferentlyNamedFlexVarsTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternCaseTest",
+      "sha256": "8089a783d39a4f3cd4b902bd48eb716cf8aa6a0caf4a7b5a271bf510f300d18a",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternCaseTest.elm",
+          "sha256": "8089a783d39a4f3cd4b902bd48eb716cf8aa6a0caf4a7b5a271bf510f300d18a"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchCon",
+        "def": "s_elm_TypeMismatchEmptyRecordPatternCaseTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchEmptyRecordPatternCaseTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternFunArgTest",
+      "sha256": "1078356f36883aa779b5baf2be95e1edfd81711cf3c801f4ffee0e6a70442fdf",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternFunArgTest.elm",
+          "sha256": "1078356f36883aa779b5baf2be95e1edfd81711cf3c801f4ffee0e6a70442fdf"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchCon",
+        "def": "s_elm_TypeMismatchEmptyRecordPatternFunArgTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchEmptyRecordPatternFunArgTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternInTupleTest",
+      "sha256": "bb8a029f0992c6d8d9046c30a15c7f141aaae1e8073bcba28d8fa5a94a77f208",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternInTupleTest.elm",
+          "sha256": "bb8a029f0992c6d8d9046c30a15c7f141aaae1e8073bcba28d8fa5a94a77f208"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchCon",
+        "def": "s_elm_TypeMismatchEmptyRecordPatternInTupleTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchEmptyRecordPatternInTupleTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternLambdaTest",
+      "sha256": "d96743a9e69d99f422f36a1bc8e947ad2b0852e5260fff5a127e2e27485a1a40",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternLambdaTest.elm",
+          "sha256": "d96743a9e69d99f422f36a1bc8e947ad2b0852e5260fff5a127e2e27485a1a40"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchCon",
+        "def": "s_elm_TypeMismatchEmptyRecordPatternLambdaTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchEmptyRecordPatternLambdaTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternLetDestructTest",
+      "sha256": "d048b2f3d4c400967f5292462aa0c45873d5a8108a533b3236c14fc02a16d4cc",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternLetDestructTest.elm",
+          "sha256": "d048b2f3d4c400967f5292462aa0c45873d5a8108a533b3236c14fc02a16d4cc"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchCon",
+        "def": "s_elm_TypeMismatchEmptyRecordPatternLetDestructTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchEmptyRecordPatternLetDestructTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternLetFunArgTest",
+      "sha256": "4ad4318fb6884b76e9e5d95b54ddfa2440ae4cc5751b996decd88fd0b412299e",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternLetFunArgTest.elm",
+          "sha256": "4ad4318fb6884b76e9e5d95b54ddfa2440ae4cc5751b996decd88fd0b412299e"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchCon",
+        "def": "s_elm_TypeMismatchEmptyRecordPatternLetFunArgTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchEmptyRecordPatternLetFunArgTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordTypeWiderRecordTest",
+      "sha256": "952e8245ec793abe8191715b80ea25efbc5d344a63b758de169eade0cc7c8e3c",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordTypeWiderRecordTest.elm",
+          "sha256": "952e8245ec793abe8191715b80ea25efbc5d344a63b758de169eade0cc7c8e3c"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchCon",
+        "def": "s_elm_TypeMismatchEmptyRecordTypeWiderRecordTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchEmptyRecordTypeWiderRecordTest.elm"
         ]
       },
       "status": "refused",
@@ -19128,6 +19924,27 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchRecordPatternUnannotatedTest",
+      "sha256": "df7774c23eef41569c0fec93ea9fb73c4dbc5bd0295099ae07f9bb54d54183a9",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchRecordPatternUnannotatedTest.elm",
+          "sha256": "df7774c23eef41569c0fec93ea9fb73c4dbc5bd0295099ae07f9bb54d54183a9"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchListE",
+        "def": "s_elm_TypeMismatchRecordPatternUnannotatedTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchRecordPatternUnannotatedTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchRecordWhereEmptyClosedRecordTest",
       "sha256": "4efc6ecc370469ec572b06eeb60ede0095acd18691c35418435cd82916b52b96",
       "sources": [
@@ -19800,6 +20617,27 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchStringConstantPatternTest",
+      "sha256": "bdb9023963eadeded90246729f2503513ea4d6fd3e959b94d61cb448c228cd69",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchStringConstantPatternTest.elm",
+          "sha256": "bdb9023963eadeded90246729f2503513ea4d6fd3e959b94d61cb448c228cd69"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchRigidNumberAsF",
+        "def": "s_elm_TypeMismatchStringConstantPatternTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchStringConstantPatternTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchStringLeftOfConsTest",
       "sha256": "f6c833c0f3668188427ca42ac9740dd45a850eff4b1c50266575ad67628dfda4",
       "sources": [
@@ -20115,6 +20953,27 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchTripleArityPatternTest",
+      "sha256": "5fd4e6e1c64d3618bba89705484a97261aef5c5f3c1e83fdc2f407d28579e6d6",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchTripleArityPatternTest.elm",
+          "sha256": "5fd4e6e1c64d3618bba89705484a97261aef5c5f3c1e83fdc2f407d28579e6d6"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchRigidNumberAsF",
+        "def": "s_elm_TypeMismatchTripleArityPatternTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchTripleArityPatternTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchTriplesDifferTest",
       "sha256": "ec1022caecd951826b249899affffbcf009203af58cb8c4dea94d3b626e3bd4d",
       "sources": [
@@ -20402,6 +21261,27 @@
         "def": "s_elm_TypeMismatchUnitLeftOfAtLeastTest",
         "modules": [
           "tests/elm/src/TypeMismatchUnitLeftOfAtLeastTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchUnitPatternLambdaTest",
+      "sha256": "72030c63b2c73e36de7dfe50ca5efb02ea100fdd9884be17116e5d1868d77212",
+      "sources": [
+        {
+          "path": "tests/elm/src/TypeMismatchUnitPatternLambdaTest.elm",
+          "sha256": "72030c63b2c73e36de7dfe50ca5efb02ea100fdd9884be17116e5d1868d77212"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_TypeMismatchUnitPatternLambdaTest",
+        "modules": [
+          "tests/elm/src/TypeMismatchUnitPatternLambdaTest.elm"
         ]
       },
       "status": "refused",
@@ -20724,6 +21604,69 @@
     },
     {
       "project": "elm",
+      "name": "UnsafePatternCharConstantLambdaTest",
+      "sha256": "a75d21a758b0e0a8371501e7eadebe6d5a047279b0eea8b67eea8e550dd59708",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternCharConstantLambdaTest.elm",
+          "sha256": "a75d21a758b0e0a8371501e7eadebe6d5a047279b0eea8b67eea8e550dd59708"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternCharConstantLambdaTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternCharConstantLambdaTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternConsLambdaTest",
+      "sha256": "377ae7bfb9283d4cf3f2953c0334f3911de51d155987ea8af984d27eb80c7897",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternConsLambdaTest.elm",
+          "sha256": "377ae7bfb9283d4cf3f2953c0334f3911de51d155987ea8af984d27eb80c7897"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternConsLambdaTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternConsLambdaTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternConsLetDestructTest",
+      "sha256": "28f145a162bc4c18eb4a62e51c7d6541f55044b98dac4876101cf9fdaa17d240",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternConsLetDestructTest.elm",
+          "sha256": "28f145a162bc4c18eb4a62e51c7d6541f55044b98dac4876101cf9fdaa17d240"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternConsLetDestructTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternConsLetDestructTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
       "name": "UnsafePatternDestructFixedListPatternLetDestructCasesTest",
       "sha256": "19aaf9256ac6e98e07d18a89a292c29eaa207ca873264750dab2dd8a4bcf437d",
       "sources": [
@@ -20745,6 +21688,48 @@
     },
     {
       "project": "elm",
+      "name": "UnsafePatternIntConstantFunArgTest",
+      "sha256": "460de530e70f5bc2918d9c8468dace36503c6c46ea90c6f15f88fba4140c64e0",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternIntConstantFunArgTest.elm",
+          "sha256": "460de530e70f5bc2918d9c8468dace36503c6c46ea90c6f15f88fba4140c64e0"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternIntConstantFunArgTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternIntConstantFunArgTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternListLiteralFunArgTest",
+      "sha256": "77379b67d71ecde08a6c101c436e4caa4447087cf301430758305af690d11454",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternListLiteralFunArgTest.elm",
+          "sha256": "77379b67d71ecde08a6c101c436e4caa4447087cf301430758305af690d11454"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternListLiteralFunArgTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternListLiteralFunArgTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
       "name": "UnsafePatternMixedNestedAliasesAsPatternCasesTest",
       "sha256": "14030874e5b86b90c83cbde9b63bb89ac755296b22282525701bd0d3975c6f67",
       "sources": [
@@ -20759,6 +21744,153 @@
         "def": "s_elm_UnsafePatternMixedNestedAliasesAsPatternCasesTest",
         "modules": [
           "tests/elm/src/UnsafePatternMixedNestedAliasesAsPatternCasesTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternMultiCtorFunArgTest",
+      "sha256": "de5130cc7b98c1b8061a3f8e49175f53eb7177afce38fd907733258872424860",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternMultiCtorFunArgTest.elm",
+          "sha256": "de5130cc7b98c1b8061a3f8e49175f53eb7177afce38fd907733258872424860"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternMultiCtorFunArgTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternMultiCtorFunArgTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternMultiCtorLambdaTest",
+      "sha256": "fc33055ec2ba6cd1fc8190ec881f227874e211f891a8c986c612eb30eb9e9818",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternMultiCtorLambdaTest.elm",
+          "sha256": "fc33055ec2ba6cd1fc8190ec881f227874e211f891a8c986c612eb30eb9e9818"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternMultiCtorLambdaTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternMultiCtorLambdaTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternMultiCtorLetFunArgTest",
+      "sha256": "d3914a86637c4f7eede0f09779fdb3ec1ee659b3544464565b5677d29d6a5175",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternMultiCtorLetFunArgTest.elm",
+          "sha256": "d3914a86637c4f7eede0f09779fdb3ec1ee659b3544464565b5677d29d6a5175"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternMultiCtorLetFunArgTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternMultiCtorLetFunArgTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternMultiCtorNullaryLetDestructTest",
+      "sha256": "680ef0738e18037f1ca0da5a69ae616aa9e248e095bec39f4173e6ff14dc1a9a",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternMultiCtorNullaryLetDestructTest.elm",
+          "sha256": "680ef0738e18037f1ca0da5a69ae616aa9e248e095bec39f4173e6ff14dc1a9a"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternMultiCtorNullaryLetDestructTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternMultiCtorNullaryLetDestructTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternNilFunArgTest",
+      "sha256": "a630411a08da5d887e452d791066d7d4cc350da18d8a46f7a002b225d54e3640",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternNilFunArgTest.elm",
+          "sha256": "a630411a08da5d887e452d791066d7d4cc350da18d8a46f7a002b225d54e3640"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternNilFunArgTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternNilFunArgTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternNilLetFunArgTest",
+      "sha256": "371448330c93243600f983b3759149e5360cc5c9773c91e0c8b71d18da4cc32f",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternNilLetFunArgTest.elm",
+          "sha256": "371448330c93243600f983b3759149e5360cc5c9773c91e0c8b71d18da4cc32f"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternNilLetFunArgTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternNilLetFunArgTest.elm"
+        ]
+      },
+      "status": "refused",
+      "reason": "compile-error"
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternStringConstantLetDestructTest",
+      "sha256": "ce3fd4748f17e3b4e03873442b9f74e49660aa16eb633857acc6a51df5cc39e4",
+      "sources": [
+        {
+          "path": "tests/elm/src/UnsafePatternStringConstantLetDestructTest.elm",
+          "sha256": "ce3fd4748f17e3b4e03873442b9f74e49660aa16eb633857acc6a51df5cc39e4"
+        }
+      ],
+      "src": {
+        "status": "written",
+        "shard": "SrcElm_TypeMismatchTu",
+        "def": "s_elm_UnsafePatternStringConstantLetDestructTest",
+        "modules": [
+          "tests/elm/src/UnsafePatternStringConstantLetDestructTest.elm"
         ]
       },
       "status": "refused",

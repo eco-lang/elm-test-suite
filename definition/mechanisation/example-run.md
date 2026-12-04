@@ -1,6 +1,6 @@
 # Standard Elm mechanisation: example run
 
-Programs: 702 (77 workers), in 34 shards; checks: 1909.
+Programs: 725 (77 workers), in 34 shards; checks: 1932.
 
 ## ElmCore
 
@@ -1805,6 +1805,9 @@ Elm_RecordAccessorFunctionT: 30 programs, 54 checks, 54 agree.
 | StandardA99RecordPatternTwoVariablesTest | testValue | ((2,1.5),(2.5,1)) | ((2,1.5),(2.5,1)) | agree | t_elm_StandardA99RecordPatternTwoVariablesTest |
 | StandardApplicationStrictTest | before | () | () | agree (partial log) |  |
 | StandardApplicationStrictTest | app strict | (no value) | (no meaning) | agree | t_elm_StandardApplicationStrictTest |
+| StandardAsPatternFunArgTest | testValue | 4 | 4 | agree | t_elm_StandardAsPatternFunArgTest |
+| StandardAsPatternLambdaTest | testValue | 4 | 4 | agree | t_elm_StandardAsPatternLambdaTest |
+| StandardAsPatternLetFunArgTest | testValue | 5 | 5 | agree | t_elm_StandardAsPatternLetFunArgTest |
 | StandardCoreEvaluationExamplesTest | as-pattern | (1,[1,2]) | (1,[1,2]) | agree | t_elm_StandardCoreEvaluationExamplesTest |
 | StandardCoreEvaluationExamplesTest | unit pattern | 5 | 5 | agree | t_elm_StandardCoreEvaluationExamplesTest |
 | StandardCoreEvaluationExamplesTest | operator value | 3 | 3 | agree | t_elm_StandardCoreEvaluationExamplesTest |
@@ -1820,8 +1823,14 @@ Elm_RecordAccessorFunctionT: 30 programs, 54 checks, 54 agree.
 | StandardCoreEvaluationExamplesTest | record field order | True | True | agree | t_elm_StandardCoreEvaluationExamplesTest |
 | StandardCoreEvaluationExamplesTest | compare strings | LT | LT | agree | t_elm_StandardCoreEvaluationExamplesTest |
 | StandardCoreEvaluationExamplesTest | accessor | 7 | 7 | agree | t_elm_StandardCoreEvaluationExamplesTest |
+| StandardEmptyRecordPatternCaseTest | testValue | 1 | 1 | agree | t_elm_StandardEmptyRecordPatternCaseTest |
+| StandardEmptyRecordPatternFunArgTest | testValue | 1 | 1 | agree | t_elm_StandardEmptyRecordPatternFunArgTest |
+| StandardEmptyRecordPatternLambdaTest | testValue | 1 | 1 | agree | t_elm_StandardEmptyRecordPatternLambdaTest |
+| StandardEmptyRecordPatternLetDestructTest | testValue | 1 | 1 | agree | t_elm_StandardEmptyRecordPatternLetDestructTest |
+| StandardEmptyRecordPatternLetFunArgTest | testValue | 1 | 1 | agree | t_elm_StandardEmptyRecordPatternLetFunArgTest |
+| StandardEmptyRecordPatternWiderRecordTest | testValue | 1 | 1 | agree | t_elm_StandardEmptyRecordPatternWiderRecordTest |
 
-Elm_SingleCtorPairBoolF: 28 programs, 69 checks, 69 agree.
+Elm_SingleCtorPairBoolF: 37 programs, 78 checks, 78 agree.
 
 ## Elm_StandardL
 
@@ -1829,6 +1838,20 @@ Elm_SingleCtorPairBoolF: 28 programs, 69 checks, 69 agree.
 |---|---|---|---|---|---|
 | StandardLetStrictTest | before | () | () | agree (partial log) |  |
 | StandardLetStrictTest | let strict | (no value) | (no meaning) | agree | t_elm_StandardLetStrictTest |
+| StandardParenPatternFunArgTest | testValue | 2 | 2 | agree | t_elm_StandardParenPatternFunArgTest |
+| StandardParenPatternLetDestructTest | testValue | 2 | 2 | agree | t_elm_StandardParenPatternLetDestructTest |
+| StandardSingleCtorPatternLambdaTest | testValue | 7 | 7 | agree | t_elm_StandardSingleCtorPatternLambdaTest |
+| StandardSingleNullaryCtorCaseTest | testValue | 1 | 1 | agree | t_elm_StandardSingleNullaryCtorCaseTest |
+| StandardSingleNullaryCtorFunArgTest | testValue | 1 | 1 | agree | t_elm_StandardSingleNullaryCtorFunArgTest |
+| StandardSingleNullaryCtorLambdaTest | testValue | 1 | 1 | agree | t_elm_StandardSingleNullaryCtorLambdaTest |
+| StandardSingleNullaryCtorLetDestructTest | testValue | 1 | 1 | agree | t_elm_StandardSingleNullaryCtorLetDestructTest |
+| StandardSingleNullaryCtorLetFunArgTest | testValue | 1 | 1 | agree | t_elm_StandardSingleNullaryCtorLetFunArgTest |
+| StandardTriplePatternLambdaTest | testValue | 6 | 6 | agree | t_elm_StandardTriplePatternLambdaTest |
+| StandardTriplePatternLetFunArgTest | testValue | 6 | 6 | agree | t_elm_StandardTriplePatternLetFunArgTest |
+| StandardTuplePatternLetFunArgTest | testValue | 3 | 3 | agree | t_elm_StandardTuplePatternLetFunArgTest |
+| StandardUnitPatternFunArgTest | testValue | 1 | 1 | agree | t_elm_StandardUnitPatternFunArgTest |
+| StandardUnitPatternLetDestructTest | testValue | 1 | 1 | agree | t_elm_StandardUnitPatternLetDestructTest |
+| StandardUnitPatternLetFunArgTest | testValue | 1 | 1 | agree | t_elm_StandardUnitPatternLetFunArgTest |
 | StringCasePatternCommaTest | one_comma | "comma" | "comma" | agree | t_elm_StringCasePatternCommaTest |
 | StringCasePatternCommaTest | one_a | "other" | "other" | agree | t_elm_StringCasePatternCommaTest |
 | StringCasePatternCommaTest | two_a | "a" | "a" | agree | t_elm_StringCasePatternCommaTest |
@@ -1875,7 +1898,7 @@ Elm_SingleCtorPairBoolF: 28 programs, 69 checks, 69 agree.
 | TailRecNestedCaseTest | last | 4 | 4 | agree | t_elm_TailRecNestedCaseTest |
 | TailRecNestedStringCaseTest | result | 42 | 42 | agree | t_elm_TailRecNestedStringCaseTest |
 
-Elm_StandardL: 20 programs, 47 checks, 47 agree.
+Elm_StandardL: 34 programs, 61 checks, 61 agree.
 
 ## Elm_TailRecT
 
@@ -2149,4 +2172,4 @@ Elm_TailRecT: 20 programs, 81 checks, 81 agree.
 
 Worker01: 77 programs, 177 checks, 177 agree.
 
-Total: 1909 checks, 1909 agree, 0 diverge (0 known); 1668 checks by decide +kernel, 239 by native_decide, in 702 program theorems.
+Total: 1932 checks, 1932 agree, 0 diverge (0 known); 1691 checks by decide +kernel, 239 by native_decide, in 725 program theorems.

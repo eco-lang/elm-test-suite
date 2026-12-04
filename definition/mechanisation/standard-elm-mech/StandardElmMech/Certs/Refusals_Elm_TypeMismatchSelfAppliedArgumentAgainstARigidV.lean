@@ -19,6 +19,10 @@ theorem refuse_elm_TypeMismatchSelfAppliedArgumentAgainstARigidVarTest : ¬ Stat
 theorem refuse_elm_TypeMismatchStringAppendedToListTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchStringAppendedToListTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
 
+/-- tests/elm/src/TypeMismatchStringConstantPatternTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchStringConstantPatternTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchStringConstantPatternTest :=
+  Stat.not_legal_of_coreRefutes (by decide +kernel)
+
 /-- tests/elm/src/TypeMismatchStringLeftOfConsTest.elm (inference) [parse] [harness] [params] -/
 theorem refuse_elm_TypeMismatchStringLeftOfConsTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchStringLeftOfConsTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
@@ -79,6 +83,10 @@ theorem refuse_elm_TypeMismatchTailPatternTest : ¬ Stat.LegalProgram Stat.Btest
 theorem refuse_elm_TypeMismatchThirdCaseBranchTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchThirdCaseBranchTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
 
+/-- tests/elm/src/TypeMismatchTripleArityPatternTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchTripleArityPatternTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchTripleArityPatternTest :=
+  Stat.not_legal_of_coreRefutes (by decide +kernel)
+
 /-- tests/elm/src/TypeMismatchTriplesDifferTest.elm (inference) [parse] [harness] [params] -/
 theorem refuse_elm_TypeMismatchTriplesDifferTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchTriplesDifferTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
@@ -133,6 +141,10 @@ theorem refuse_elm_TypeMismatchTypeWhereAnAliasTest : ¬ Stat.LegalProgram Stat.
 
 /-- tests/elm/src/TypeMismatchUnitLeftOfAtLeastTest.elm (inference) [parse] [harness] [params] -/
 theorem refuse_elm_TypeMismatchUnitLeftOfAtLeastTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchUnitLeftOfAtLeastTest :=
+  Stat.not_legal_of_coreRefutes (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchUnitPatternLambdaTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchUnitPatternLambdaTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchUnitPatternLambdaTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
 
 /-- tests/elm/src/TypeMismatchUnitPatternTest.elm (inference) [parse] [harness] [params] -/

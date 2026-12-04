@@ -382,6 +382,46 @@ def g_elm_StandardApplicationStrictTest : Program := {
     chk .not_ "app strict:" .data ],
   meaning := false }
 
+/-- tests/elm/src/StandardAsPatternFunArgTest.elm -/
+def g_elm_StandardAsPatternFunArgTest : Program := {
+  name := "StandardAsPatternFunArgTest", source := "tests/elm/src",
+  library := ["Tuple.first"],
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "f" [.paren (.as (P (ptup2 (P (pv "a")) (P (pv "b")))) "p")] (bin "+" (bin "+" (v "a") (v "b")) (ap (qv "Tuple" "first") [v "p"])),
+    .fn "testValue" [] (ap (v "f") [tup2 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2)))]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 4" .float ] }
+
+/-- tests/elm/src/StandardAsPatternLambdaTest.elm -/
+def g_elm_StandardAsPatternLambdaTest : Program := {
+  name := "StandardAsPatternLambdaTest", source := "tests/elm/src",
+  library := ["Tuple.first"],
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (ap (.atexp (.paren (lams [.paren (.as (P (ptup2 (P (pv "a")) (P (pv "b")))) "p")] (bin "+" (bin "+" (v "a") (v "b")) (ap (qv "Tuple" "first") [v "p"]))))) [tup2 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2)))]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 4" .float ] }
+
+/-- tests/elm/src/StandardAsPatternLetFunArgTest.elm -/
+def g_elm_StandardAsPatternLetFunArgTest : Program := {
+  name := "StandardAsPatternLetFunArgTest", source := "tests/elm/src",
+  library := ["Tuple.second"],
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.fn "g" [.paren (.as (P (ptup2 (P (pv "a")) (P (pv "b")))) "p")] (bin "+" (bin "+" (v "a") (v "b")) (ap (qv "Tuple" "second") [v "p"]))] (ap (v "g") [tup2 (.atexp (.scon (.intF 1))) (.atexp (.scon (.intF 2)))])),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 5" .float ] }
+
 /-- tests/elm/src/StandardCoreEvaluationExamplesTest.elm -/
 def g_elm_StandardCoreEvaluationExamplesTest : Program := {
   name := "StandardCoreEvaluationExamplesTest", source := "tests/elm/src",
@@ -407,6 +447,80 @@ def g_elm_StandardCoreEvaluationExamplesTest : Program := {
     chk .check "record field order: True" .data,
     chk .check "compare strings: LT" .data,
     chk .check "accessor: 7" .float ] }
+
+/-- tests/elm/src/StandardEmptyRecordPatternCaseTest.elm -/
+def g_elm_StandardEmptyRecordPatternCaseTest : Program := {
+  name := "StandardEmptyRecordPatternCaseTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (caseOf (recE [("a", .atexp (.scon (.intF 2)))]) [(P (precord []), .atexp (.scon (.intF 1)))]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardEmptyRecordPatternFunArgTest.elm -/
+def g_elm_StandardEmptyRecordPatternFunArgTest : Program := {
+  name := "StandardEmptyRecordPatternFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "f" [precord []] (.atexp (.scon (.intF 1))),
+    .fn "testValue" [] (ap (v "f") [recE []]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardEmptyRecordPatternLambdaTest.elm -/
+def g_elm_StandardEmptyRecordPatternLambdaTest : Program := {
+  name := "StandardEmptyRecordPatternLambdaTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (ap (.atexp (.paren (lams [precord []] (.atexp (.scon (.intF 1)))))) [recE []]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardEmptyRecordPatternLetDestructTest.elm -/
+def g_elm_StandardEmptyRecordPatternLetDestructTest : Program := {
+  name := "StandardEmptyRecordPatternLetDestructTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.pat (precord []) (recE [("a", .atexp (.scon (.intF 2)))])] (.atexp (.scon (.intF 1)))),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardEmptyRecordPatternLetFunArgTest.elm -/
+def g_elm_StandardEmptyRecordPatternLetFunArgTest : Program := {
+  name := "StandardEmptyRecordPatternLetFunArgTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "testValue" [] (letDefs [.fn "g" [precord []] (.atexp (.scon (.intF 1)))] (ap (v "g") [recE [("a", .atexp (.scon (.intF 2)))]])),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
+
+/-- tests/elm/src/StandardEmptyRecordPatternWiderRecordTest.elm -/
+def g_elm_StandardEmptyRecordPatternWiderRecordTest : Program := {
+  name := "StandardEmptyRecordPatternWiderRecordTest", source := "tests/elm/src",
+  exposing := (.items [.var "main"]), imports := [⟨"Html", "Html", some (.items [.var "text"])⟩],
+  types := [],
+  aliases := [],
+  defs := [
+    .fn "f" [precord []] (.atexp (.scon (.intF 1))),
+    .fn "testValue" [] (ap (v "f") [recE [("a", .atexp (.scon (.intF 2)))]]),
+    .fn "main" [] (letDefs [.pat pw (ap (qv "Debug" "log") [str "testValue", v "testValue"])] (ap (v "text") [str "done"])) ],
+  checks := [
+    chk .check "testValue: 1" .float ] }
 
 /-- The programs of this shard. -/
 def shard_Elm_SingleCtorPairBoolF : List Program :=
@@ -437,6 +551,15 @@ def shard_Elm_SingleCtorPairBoolF : List Program :=
    g_elm_StandardA99RecordPatternSharedVariableTest,
    g_elm_StandardA99RecordPatternTwoVariablesTest,
    g_elm_StandardApplicationStrictTest,
-   g_elm_StandardCoreEvaluationExamplesTest]
+   g_elm_StandardAsPatternFunArgTest,
+   g_elm_StandardAsPatternLambdaTest,
+   g_elm_StandardAsPatternLetFunArgTest,
+   g_elm_StandardCoreEvaluationExamplesTest,
+   g_elm_StandardEmptyRecordPatternCaseTest,
+   g_elm_StandardEmptyRecordPatternFunArgTest,
+   g_elm_StandardEmptyRecordPatternLambdaTest,
+   g_elm_StandardEmptyRecordPatternLetDestructTest,
+   g_elm_StandardEmptyRecordPatternLetFunArgTest,
+   g_elm_StandardEmptyRecordPatternWiderRecordTest]
 
 end StandardElm

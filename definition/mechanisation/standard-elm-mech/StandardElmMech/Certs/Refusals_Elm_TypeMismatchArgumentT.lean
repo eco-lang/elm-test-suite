@@ -19,6 +19,10 @@ theorem refuse_elm_TypeMismatchArgumentToAConstructorTest : ¬ Stat.LegalProgram
 theorem refuse_elm_TypeMismatchArgumentToAnOperatorFunctionTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchArgumentToAnOperatorFunctionTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
 
+/-- tests/elm/src/TypeMismatchAsPatternTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchAsPatternTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchAsPatternTest :=
+  Stat.not_legal_of_coreRefutes (by decide +kernel)
+
 /-- tests/elm/src/TypeMismatchBoolLeftOfAppendTest.elm (inference) [parse] [harness] [params] -/
 theorem refuse_elm_TypeMismatchBoolLeftOfAppendTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchBoolLeftOfAppendTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
@@ -53,6 +57,10 @@ theorem refuse_elm_TypeMismatchBoolsComparedTest : ¬ Stat.LegalProgram Stat.Bte
 
 /-- tests/elm/src/TypeMismatchCaseAsAnArgumentTest.elm (inference) [parse] [harness] [params] -/
 theorem refuse_elm_TypeMismatchCaseAsAnArgumentTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchCaseAsAnArgumentTest :=
+  Stat.not_legal_of_coreRefutes (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchCharConstantPatternTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchCharConstantPatternTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchCharConstantPatternTest :=
   Stat.not_legal_of_coreRefutes (by decide +kernel)
 
 /-- tests/elm/src/TypeMismatchCharUnderIntTest.elm (inference) [parse] [harness] [params] -/
@@ -110,6 +118,34 @@ theorem refuse_elm_TypeMismatchDifferentlyNamedComparableVarsTest : ¬ Stat.Lega
 /-- tests/elm/src/TypeMismatchDifferentlyNamedFlexVarsTest.elm (inference) [parse] [harness] [params] -/
 theorem refuse_elm_TypeMismatchDifferentlyNamedFlexVarsTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchDifferentlyNamedFlexVarsTest :=
   Stat.not_legal_of_wRefutes Stat.Btest_inv (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternCaseTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchEmptyRecordPatternCaseTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchEmptyRecordPatternCaseTest :=
+  Stat.not_legal_of_wRefutes Stat.Btest_inv (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternFunArgTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchEmptyRecordPatternFunArgTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchEmptyRecordPatternFunArgTest :=
+  Stat.not_legal_of_wRefutes Stat.Btest_inv (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternInTupleTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchEmptyRecordPatternInTupleTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchEmptyRecordPatternInTupleTest :=
+  Stat.not_legal_of_wRefutes Stat.Btest_inv (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternLambdaTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchEmptyRecordPatternLambdaTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchEmptyRecordPatternLambdaTest :=
+  Stat.not_legal_of_wRefutes Stat.Btest_inv (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternLetDestructTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchEmptyRecordPatternLetDestructTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchEmptyRecordPatternLetDestructTest :=
+  Stat.not_legal_of_wRefutes Stat.Btest_inv (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchEmptyRecordPatternLetFunArgTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchEmptyRecordPatternLetFunArgTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchEmptyRecordPatternLetFunArgTest :=
+  Stat.not_legal_of_wRefutes Stat.Btest_inv (by decide +kernel)
+
+/-- tests/elm/src/TypeMismatchEmptyRecordTypeWiderRecordTest.elm (inference) [parse] [harness] [params] -/
+theorem refuse_elm_TypeMismatchEmptyRecordTypeWiderRecordTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchEmptyRecordTypeWiderRecordTest :=
+  Stat.not_legal_of_coreRefutes (by decide +kernel)
 
 /-- tests/elm/src/TypeMismatchExtensibleRecordGivenAClosedOneTest.elm (inference) [parse] [harness] [params] -/
 theorem refuse_elm_TypeMismatchExtensibleRecordGivenAClosedOneTest : ¬ Stat.LegalProgram Stat.Btest s_elm_TypeMismatchExtensibleRecordGivenAClosedOneTest :=

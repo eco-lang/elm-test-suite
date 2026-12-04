@@ -23,12 +23,60 @@ theorem refuse_elm_TypeParameterTwiceTest : ¬ Stat.LegalProgram Stat.Btest s_el
 theorem refuse_elm_UnsafePatternAllDestructPatternsEdgeCaseCasesTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternAllDestructPatternsEdgeCaseCasesTest :=
   Stat.not_legal_of_furtherFailB (by decide +kernel)
 
+/-- tests/elm/src/UnsafePatternCharConstantLambdaTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternCharConstantLambdaTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternCharConstantLambdaTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternConsLambdaTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternConsLambdaTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternConsLambdaTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternConsLetDestructTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternConsLetDestructTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternConsLetDestructTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
 /-- tests/elm/src/UnsafePatternDestructFixedListPatternLetDestructCasesTest.elm (further) [parse] [harness] [params] -/
 theorem refuse_elm_UnsafePatternDestructFixedListPatternLetDestructCasesTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternDestructFixedListPatternLetDestructCasesTest :=
   Stat.not_legal_of_furtherFailB (by decide +kernel)
 
+/-- tests/elm/src/UnsafePatternIntConstantFunArgTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternIntConstantFunArgTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternIntConstantFunArgTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternListLiteralFunArgTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternListLiteralFunArgTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternListLiteralFunArgTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
 /-- tests/elm/src/UnsafePatternMixedNestedAliasesAsPatternCasesTest.elm (further) [parse] [harness] [params] -/
 theorem refuse_elm_UnsafePatternMixedNestedAliasesAsPatternCasesTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternMixedNestedAliasesAsPatternCasesTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternMultiCtorFunArgTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternMultiCtorFunArgTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternMultiCtorFunArgTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternMultiCtorLambdaTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternMultiCtorLambdaTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternMultiCtorLambdaTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternMultiCtorLetFunArgTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternMultiCtorLetFunArgTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternMultiCtorLetFunArgTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternMultiCtorNullaryLetDestructTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternMultiCtorNullaryLetDestructTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternMultiCtorNullaryLetDestructTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternNilFunArgTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternNilFunArgTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternNilFunArgTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternNilLetFunArgTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternNilLetFunArgTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternNilLetFunArgTest :=
+  Stat.not_legal_of_furtherFailB (by decide +kernel)
+
+/-- tests/elm/src/UnsafePatternStringConstantLetDestructTest.elm (further) [parse] [harness] [params] -/
+theorem refuse_elm_UnsafePatternStringConstantLetDestructTest : ¬ Stat.LegalProgram Stat.Btest s_elm_UnsafePatternStringConstantLetDestructTest :=
   Stat.not_legal_of_furtherFailB (by decide +kernel)
 
 /-- tests/elm/src/UnsafePatternTripleNestedPatternsPatternArgCasesTest.elm (further) [parse] [harness] [params] -/

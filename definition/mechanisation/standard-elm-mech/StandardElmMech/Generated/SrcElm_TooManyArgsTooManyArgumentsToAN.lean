@@ -148,6 +148,12 @@ def s_elm_TypeMismatchArgumentToAnOperatorFunctionTest : Src.SProgram := Src.can
     []
     [Src.val "x" none [] (Src.app (.opVal "+") [Src.str "a", Src.i 1])] ]
 
+/-- tests/elm/src/TypeMismatchAsPatternTest.elm -/
+def s_elm_TypeMismatchAsPatternTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchAsPatternTest" [
+  Src.mdl (Src.hdr false "TypeMismatchAsPatternTest" (.all))
+    []
+    [Src.val "f" none [.paren (.as (.tuple [Src.pv "a", Src.pv "b"]) "p")] (Src.bin "+" (Src.v "p") (Src.i 1)), Src.val "testValue" none [] (Src.app (Src.v "f") [.tuple [Src.i 1, Src.i 2]])] ]
+
 /-- tests/elm/src/TypeMismatchBoolLeftOfAppendTest.elm -/
 def s_elm_TypeMismatchBoolLeftOfAppendTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchBoolLeftOfAppendTest" [
   Src.mdl (Src.hdr false "TypeMismatchBoolLeftOfAppendTest" (.all))
@@ -201,6 +207,12 @@ def s_elm_TypeMismatchCaseAsAnArgumentTest : Src.SProgram := Src.canonOrder <| S
   Src.mdl (Src.hdr false "TypeMismatchCaseAsAnArgumentTest" (.all))
     []
     [Src.val "x" none [] (Src.app (Src.v "not") [.paren (.caseE (Src.i 1) [(.wild, Src.i 2)])])] ]
+
+/-- tests/elm/src/TypeMismatchCharConstantPatternTest.elm -/
+def s_elm_TypeMismatchCharConstantPatternTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchCharConstantPatternTest" [
+  Src.mdl (Src.hdr false "TypeMismatchCharConstantPatternTest" (.all))
+    []
+    [Src.val "testValue" none [] (.caseE (Src.str "s") [(.lit (.char 'a'), Src.i 1), (.wild, Src.i 0)])] ]
 
 /-- tests/elm/src/TypeMismatchCharUnderIntTest.elm -/
 def s_elm_TypeMismatchCharUnderIntTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchCharUnderIntTest" [
@@ -270,6 +282,7 @@ def srcShard_SrcElm_TooManyArgsTooManyArgumentsToAN : List (String × Src.SProgr
    ("TypeMismatchArgumentOfAFixedConstructorPatternTest", s_elm_TypeMismatchArgumentOfAFixedConstructorPatternTest),
    ("TypeMismatchArgumentToAConstructorTest", s_elm_TypeMismatchArgumentToAConstructorTest),
    ("TypeMismatchArgumentToAnOperatorFunctionTest", s_elm_TypeMismatchArgumentToAnOperatorFunctionTest),
+   ("TypeMismatchAsPatternTest", s_elm_TypeMismatchAsPatternTest),
    ("TypeMismatchBoolLeftOfAppendTest", s_elm_TypeMismatchBoolLeftOfAppendTest),
    ("TypeMismatchBoolLeftOfMinusTest", s_elm_TypeMismatchBoolLeftOfMinusTest),
    ("TypeMismatchBoolLeftOfPowerTest", s_elm_TypeMismatchBoolLeftOfPowerTest),
@@ -279,6 +292,7 @@ def srcShard_SrcElm_TooManyArgsTooManyArgumentsToAN : List (String × Src.SProgr
    ("TypeMismatchBoolRightOfPlusTest", s_elm_TypeMismatchBoolRightOfPlusTest),
    ("TypeMismatchBoolsComparedTest", s_elm_TypeMismatchBoolsComparedTest),
    ("TypeMismatchCaseAsAnArgumentTest", s_elm_TypeMismatchCaseAsAnArgumentTest),
+   ("TypeMismatchCharConstantPatternTest", s_elm_TypeMismatchCharConstantPatternTest),
    ("TypeMismatchCharUnderIntTest", s_elm_TypeMismatchCharUnderIntTest),
    ("TypeMismatchClosedRecordWhereExtensibleTest", s_elm_TypeMismatchClosedRecordWhereExtensibleTest),
    ("TypeMismatchCompappendAgainstARigidVarTest", s_elm_TypeMismatchCompappendAgainstARigidVarTest),

@@ -196,6 +196,12 @@ def s_elm_TypeMismatchRecordPatternTest : Src.SProgram := Src.canonOrder <| Src.
     []
     [Src.val "f" (some (.fn (Src.tc "Int" []) (Src.tc "Int" []))) [.record ["a"]] (Src.v "a")] ]
 
+/-- tests/elm/src/TypeMismatchRecordPatternUnannotatedTest.elm -/
+def s_elm_TypeMismatchRecordPatternUnannotatedTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchRecordPatternUnannotatedTest" [
+  Src.mdl (Src.hdr false "TypeMismatchRecordPatternUnannotatedTest" (.all))
+    []
+    [Src.val "f" none [.record ["a"]] (Src.v "a"), Src.val "testValue" none [] (Src.app (Src.v "f") [Src.i 5])] ]
+
 /-- tests/elm/src/TypeMismatchRecordWhereEmptyClosedRecordTest.elm -/
 def s_elm_TypeMismatchRecordWhereEmptyClosedRecordTest : Src.SProgram := Src.canonOrder <| Src.prog "elm" "TypeMismatchRecordWhereEmptyClosedRecordTest" [
   Src.mdl (Src.hdr false "TypeMismatchRecordWhereEmptyClosedRecordTest" (.all))
@@ -278,6 +284,7 @@ def srcShard_SrcElm_TypeMismatchListE : List (String × Src.SProgram) :=
    ("TypeMismatchRecordFieldsMissingTest", s_elm_TypeMismatchRecordFieldsMissingTest),
    ("TypeMismatchRecordLeftOfAtMostTest", s_elm_TypeMismatchRecordLeftOfAtMostTest),
    ("TypeMismatchRecordPatternTest", s_elm_TypeMismatchRecordPatternTest),
+   ("TypeMismatchRecordPatternUnannotatedTest", s_elm_TypeMismatchRecordPatternUnannotatedTest),
    ("TypeMismatchRecordWhereEmptyClosedRecordTest", s_elm_TypeMismatchRecordWhereEmptyClosedRecordTest),
    ("TypeMismatchRigidAppendableAddedTest", s_elm_TypeMismatchRigidAppendableAddedTest),
    ("TypeMismatchRigidCompappendAsIntTest", s_elm_TypeMismatchRigidCompappendAsIntTest),

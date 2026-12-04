@@ -7,15 +7,15 @@
       "syntax-refused": 10,
       "lexical-accepted": 0,
       "syntactic": 32,
-      "further": 9,
+      "further": 21,
       "fixity-inference": 1,
       "static-deterministic": 28,
-      "inference": 217
+      "inference": 230
     },
     "compileSuccess": {
       "B0": 77,
-      "harness": 584,
-      "library": 28,
+      "harness": 604,
+      "library": 31,
       "helper": 13,
       "outside": 0,
       "parse-fail": 0
@@ -3577,6 +3577,31 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchAsPatternTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchAsPatternTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-pat-as",
+        "df:function-binding"
+      ],
+      "rule": "r:s-pat-as",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchBoolLeftOfAppendTest",
       "modules": [
         {
@@ -3791,6 +3816,31 @@
         "r:s-exp-case"
       ],
       "rule": "r:s-exp-app",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchCharConstantPatternTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchCharConstantPatternTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-scon",
+        "r:s-exp-case"
+      ],
+      "rule": "r:s-atpat-scon",
       "class": "inference",
       "subclass": null,
       "step": 11,
@@ -4149,6 +4199,183 @@
         "r:s-atexp-longvar"
       ],
       "rule": "r:sm-datbind",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternCaseTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternCaseTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-record",
+        "r:s-exp-case"
+      ],
+      "rule": "r:s-atpat-record",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-record",
+        "df:function-binding"
+      ],
+      "rule": "r:s-atpat-record",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternInTupleTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternInTupleTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-record",
+        "r:s-atpat-tuple",
+        "df:function-binding"
+      ],
+      "rule": "r:s-atpat-record",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-record",
+        "r:s-exp-lambda"
+      ],
+      "rule": "r:s-atpat-record",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternLetDestructTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternLetDestructTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-record",
+        "r:s-valbind-pat"
+      ],
+      "rule": "r:s-atpat-record",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordPatternLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordPatternLetFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-record",
+        "df:function-binding"
+      ],
+      "rule": "r:s-atpat-record",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "TypeMismatchEmptyRecordTypeWiderRecordTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchEmptyRecordTypeWiderRecordTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-ty-record",
+        "r:s-atpat-record",
+        "r:s-valbind-var"
+      ],
+      "rule": "r:s-ty-record",
       "class": "inference",
       "subclass": null,
       "step": 11,
@@ -5800,6 +6027,32 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchRecordPatternUnannotatedTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchRecordPatternUnannotatedTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-record",
+        "r:s-patrow",
+        "df:function-binding"
+      ],
+      "rule": "r:s-atpat-record",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchRecordWhereEmptyClosedRecordTest",
       "modules": [
         {
@@ -6597,6 +6850,31 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchStringConstantPatternTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchStringConstantPatternTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-scon",
+        "r:s-exp-case"
+      ],
+      "rule": "r:s-atpat-scon",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchStringLeftOfConsTest",
       "modules": [
         {
@@ -6971,6 +7249,31 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchTripleArityPatternTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchTripleArityPatternTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-tuple",
+        "df:function-binding"
+      ],
+      "rule": "r:s-atpat-tuple",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchTriplesDifferTest",
       "modules": [
         {
@@ -7329,6 +7632,31 @@
     },
     {
       "project": "elm",
+      "name": "TypeMismatchUnitPatternLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/TypeMismatchUnitPatternLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "r:s-atpat-unit",
+        "r:s-exp-lambda"
+      ],
+      "rule": "r:s-atpat-unit",
+      "class": "inference",
+      "subclass": null,
+      "step": 11,
+      "trust": [
+        "parse",
+        "harness"
+      ],
+      "title": "TYPE MISMATCH",
+      "override": null
+    },
+    {
+      "project": "elm",
       "name": "TypeMismatchUnitPatternTest",
       "modules": [
         {
@@ -7671,6 +7999,84 @@
     },
     {
       "project": "elm",
+      "name": "UnsafePatternCharConstantLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternCharConstantLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-atpat-scon",
+        "r:s-exp-lambda"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternConsLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternConsLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-pat-cons",
+        "r:s-exp-lambda"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternConsLetDestructTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternConsLetDestructTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-pat-cons",
+        "r:s-valbind-pat"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
       "name": "UnsafePatternDestructFixedListPatternLetDestructCasesTest",
       "modules": [
         {
@@ -7695,6 +8101,60 @@
     },
     {
       "project": "elm",
+      "name": "UnsafePatternIntConstantFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternIntConstantFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-atpat-scon",
+        "df:function-binding"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternListLiteralFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternListLiteralFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "df:list-pattern",
+        "r:s-pat-cons",
+        "r:s-atpat-nil",
+        "df:function-binding"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
       "name": "UnsafePatternMixedNestedAliasesAsPatternCasesTest",
       "modules": [
         {
@@ -7705,6 +8165,188 @@
       "parse": "ok",
       "rules": [
         "res:core-exhaustiveness"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternMultiCtorFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternMultiCtorFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-pat-con",
+        "df:function-binding"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternMultiCtorLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternMultiCtorLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-pat-con",
+        "r:s-exp-lambda"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternMultiCtorLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternMultiCtorLetFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-pat-con",
+        "df:function-binding"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternMultiCtorNullaryLetDestructTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternMultiCtorNullaryLetDestructTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-atpat-con",
+        "r:s-valbind-pat"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternNilFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternNilFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-atpat-nil",
+        "df:function-binding"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternNilLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternNilLetFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-atpat-nil",
+        "df:function-binding"
+      ],
+      "rule": "res:core-exhaustiveness",
+      "class": "further",
+      "subclass": null,
+      "step": 9,
+      "trust": [
+        "parse",
+        "params"
+      ],
+      "title": "UNSAFE PATTERN",
+      "override": null
+    },
+    {
+      "project": "elm",
+      "name": "UnsafePatternStringConstantLetDestructTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/UnsafePatternStringConstantLetDestructTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "rules": [
+        "res:core-exhaustiveness",
+        "r:s-atpat-scon",
+        "r:s-valbind-pat"
       ],
       "rule": "res:core-exhaustiveness",
       "class": "further",
@@ -16376,6 +17018,60 @@
     },
     {
       "project": "elm",
+      "name": "StandardAsPatternFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardAsPatternFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "library",
+      "needs": [
+        "library:Tuple.first",
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardAsPatternLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardAsPatternLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "library",
+      "needs": [
+        "library:Tuple.first",
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardAsPatternLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardAsPatternLetFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "library",
+      "needs": [
+        "library:Tuple.second",
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
       "name": "StandardCoreEvaluationExamplesTest",
       "modules": [
         {
@@ -16393,10 +17089,350 @@
     },
     {
       "project": "elm",
+      "name": "StandardEmptyRecordPatternCaseTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternCaseTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternLetDestructTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternLetDestructTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternLetFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardEmptyRecordPatternWiderRecordTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardEmptyRecordPatternWiderRecordTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
       "name": "StandardLetStrictTest",
       "modules": [
         {
           "path": "tests/elm/src/StandardLetStrictTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardParenPatternFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardParenPatternFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardParenPatternLetDestructTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardParenPatternLetDestructTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleCtorPatternLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardSingleCtorPatternLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorCaseTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorCaseTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorLetDestructTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardSingleNullaryCtorLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardTriplePatternLambdaTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardTriplePatternLambdaTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardTriplePatternLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardTriplePatternLetFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardTuplePatternLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardTuplePatternLetFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardUnitPatternFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardUnitPatternFunArgTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardUnitPatternLetDestructTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardUnitPatternLetDestructTest.elm",
+          "parse": "ok"
+        }
+      ],
+      "parse": "ok",
+      "basis": "harness",
+      "needs": [
+        "harness"
+      ],
+      "main": "other",
+      "mainAnnotated": false
+    },
+    {
+      "project": "elm",
+      "name": "StandardUnitPatternLetFunArgTest",
+      "modules": [
+        {
+          "path": "tests/elm/src/StandardUnitPatternLetFunArgTest.elm",
           "parse": "ok"
         }
       ],

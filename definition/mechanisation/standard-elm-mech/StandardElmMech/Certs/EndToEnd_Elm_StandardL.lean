@@ -35,6 +35,328 @@ theorem ident_elm_StandardLetStrictTest :
   Stat.ident_of_wCheck wcheck_elm_StandardLetStrictTest
 
 
+/-- tests/elm/src/StandardParenPatternFunArgTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardParenPatternFunArgTest : Stat.wCheck Stat.Btest s_elm_StandardParenPatternFunArgTest (some g_elm_StandardParenPatternFunArgTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardParenPatternFunArgTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardParenPatternFunArgTest : Stat.LegalProgram Stat.Btest s_elm_StandardParenPatternFunArgTest :=
+  Stat.legal_of_W wcheck_elm_StandardParenPatternFunArgTest
+
+/-- tests/elm/src/StandardParenPatternFunArgTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardParenPatternFunArgTest : Stat.endToEndW Stat.Btest s_elm_StandardParenPatternFunArgTest = .ok g_elm_StandardParenPatternFunArgTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardParenPatternFunArgTest
+
+/-- tests/elm/src/StandardParenPatternFunArgTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardParenPatternFunArgTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardParenPatternFunArgTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardParenPatternFunArgTest (Stat.value_of_viewChecks t_elm_StandardParenPatternFunArgTest)
+
+/-- tests/elm/src/StandardParenPatternFunArgTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardParenPatternFunArgTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardParenPatternFunArgTest) r → r = g_elm_StandardParenPatternFunArgTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardParenPatternFunArgTest
+
+
+/-- tests/elm/src/StandardParenPatternLetDestructTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardParenPatternLetDestructTest : Stat.wCheck Stat.Btest s_elm_StandardParenPatternLetDestructTest (some g_elm_StandardParenPatternLetDestructTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardParenPatternLetDestructTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardParenPatternLetDestructTest : Stat.LegalProgram Stat.Btest s_elm_StandardParenPatternLetDestructTest :=
+  Stat.legal_of_W wcheck_elm_StandardParenPatternLetDestructTest
+
+/-- tests/elm/src/StandardParenPatternLetDestructTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardParenPatternLetDestructTest : Stat.endToEndW Stat.Btest s_elm_StandardParenPatternLetDestructTest = .ok g_elm_StandardParenPatternLetDestructTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardParenPatternLetDestructTest
+
+/-- tests/elm/src/StandardParenPatternLetDestructTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardParenPatternLetDestructTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardParenPatternLetDestructTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardParenPatternLetDestructTest (Stat.value_of_viewChecks t_elm_StandardParenPatternLetDestructTest)
+
+/-- tests/elm/src/StandardParenPatternLetDestructTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardParenPatternLetDestructTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardParenPatternLetDestructTest) r → r = g_elm_StandardParenPatternLetDestructTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardParenPatternLetDestructTest
+
+
+/-- tests/elm/src/StandardSingleCtorPatternLambdaTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardSingleCtorPatternLambdaTest : Stat.wCheck Stat.Btest s_elm_StandardSingleCtorPatternLambdaTest (some g_elm_StandardSingleCtorPatternLambdaTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardSingleCtorPatternLambdaTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardSingleCtorPatternLambdaTest : Stat.LegalProgram Stat.Btest s_elm_StandardSingleCtorPatternLambdaTest :=
+  Stat.legal_of_W wcheck_elm_StandardSingleCtorPatternLambdaTest
+
+/-- tests/elm/src/StandardSingleCtorPatternLambdaTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardSingleCtorPatternLambdaTest : Stat.endToEndW Stat.Btest s_elm_StandardSingleCtorPatternLambdaTest = .ok g_elm_StandardSingleCtorPatternLambdaTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardSingleCtorPatternLambdaTest
+
+/-- tests/elm/src/StandardSingleCtorPatternLambdaTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardSingleCtorPatternLambdaTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardSingleCtorPatternLambdaTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardSingleCtorPatternLambdaTest (Stat.value_of_viewChecks t_elm_StandardSingleCtorPatternLambdaTest)
+
+/-- tests/elm/src/StandardSingleCtorPatternLambdaTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardSingleCtorPatternLambdaTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardSingleCtorPatternLambdaTest) r → r = g_elm_StandardSingleCtorPatternLambdaTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardSingleCtorPatternLambdaTest
+
+
+/-- tests/elm/src/StandardSingleNullaryCtorCaseTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardSingleNullaryCtorCaseTest : Stat.wCheck Stat.Btest s_elm_StandardSingleNullaryCtorCaseTest (some g_elm_StandardSingleNullaryCtorCaseTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardSingleNullaryCtorCaseTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardSingleNullaryCtorCaseTest : Stat.LegalProgram Stat.Btest s_elm_StandardSingleNullaryCtorCaseTest :=
+  Stat.legal_of_W wcheck_elm_StandardSingleNullaryCtorCaseTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorCaseTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardSingleNullaryCtorCaseTest : Stat.endToEndW Stat.Btest s_elm_StandardSingleNullaryCtorCaseTest = .ok g_elm_StandardSingleNullaryCtorCaseTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardSingleNullaryCtorCaseTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorCaseTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardSingleNullaryCtorCaseTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorCaseTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardSingleNullaryCtorCaseTest (Stat.value_of_viewChecks t_elm_StandardSingleNullaryCtorCaseTest)
+
+/-- tests/elm/src/StandardSingleNullaryCtorCaseTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardSingleNullaryCtorCaseTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorCaseTest) r → r = g_elm_StandardSingleNullaryCtorCaseTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardSingleNullaryCtorCaseTest
+
+
+/-- tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardSingleNullaryCtorFunArgTest : Stat.wCheck Stat.Btest s_elm_StandardSingleNullaryCtorFunArgTest (some g_elm_StandardSingleNullaryCtorFunArgTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardSingleNullaryCtorFunArgTest : Stat.LegalProgram Stat.Btest s_elm_StandardSingleNullaryCtorFunArgTest :=
+  Stat.legal_of_W wcheck_elm_StandardSingleNullaryCtorFunArgTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardSingleNullaryCtorFunArgTest : Stat.endToEndW Stat.Btest s_elm_StandardSingleNullaryCtorFunArgTest = .ok g_elm_StandardSingleNullaryCtorFunArgTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardSingleNullaryCtorFunArgTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardSingleNullaryCtorFunArgTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorFunArgTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardSingleNullaryCtorFunArgTest (Stat.value_of_viewChecks t_elm_StandardSingleNullaryCtorFunArgTest)
+
+/-- tests/elm/src/StandardSingleNullaryCtorFunArgTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardSingleNullaryCtorFunArgTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorFunArgTest) r → r = g_elm_StandardSingleNullaryCtorFunArgTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardSingleNullaryCtorFunArgTest
+
+
+/-- tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardSingleNullaryCtorLambdaTest : Stat.wCheck Stat.Btest s_elm_StandardSingleNullaryCtorLambdaTest (some g_elm_StandardSingleNullaryCtorLambdaTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardSingleNullaryCtorLambdaTest : Stat.LegalProgram Stat.Btest s_elm_StandardSingleNullaryCtorLambdaTest :=
+  Stat.legal_of_W wcheck_elm_StandardSingleNullaryCtorLambdaTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardSingleNullaryCtorLambdaTest : Stat.endToEndW Stat.Btest s_elm_StandardSingleNullaryCtorLambdaTest = .ok g_elm_StandardSingleNullaryCtorLambdaTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardSingleNullaryCtorLambdaTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardSingleNullaryCtorLambdaTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorLambdaTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardSingleNullaryCtorLambdaTest (Stat.value_of_viewChecks t_elm_StandardSingleNullaryCtorLambdaTest)
+
+/-- tests/elm/src/StandardSingleNullaryCtorLambdaTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardSingleNullaryCtorLambdaTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorLambdaTest) r → r = g_elm_StandardSingleNullaryCtorLambdaTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardSingleNullaryCtorLambdaTest
+
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardSingleNullaryCtorLetDestructTest : Stat.wCheck Stat.Btest s_elm_StandardSingleNullaryCtorLetDestructTest (some g_elm_StandardSingleNullaryCtorLetDestructTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardSingleNullaryCtorLetDestructTest : Stat.LegalProgram Stat.Btest s_elm_StandardSingleNullaryCtorLetDestructTest :=
+  Stat.legal_of_W wcheck_elm_StandardSingleNullaryCtorLetDestructTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardSingleNullaryCtorLetDestructTest : Stat.endToEndW Stat.Btest s_elm_StandardSingleNullaryCtorLetDestructTest = .ok g_elm_StandardSingleNullaryCtorLetDestructTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardSingleNullaryCtorLetDestructTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardSingleNullaryCtorLetDestructTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorLetDestructTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardSingleNullaryCtorLetDestructTest (Stat.value_of_viewChecks t_elm_StandardSingleNullaryCtorLetDestructTest)
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetDestructTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardSingleNullaryCtorLetDestructTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorLetDestructTest) r → r = g_elm_StandardSingleNullaryCtorLetDestructTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardSingleNullaryCtorLetDestructTest
+
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardSingleNullaryCtorLetFunArgTest : Stat.wCheck Stat.Btest s_elm_StandardSingleNullaryCtorLetFunArgTest (some g_elm_StandardSingleNullaryCtorLetFunArgTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardSingleNullaryCtorLetFunArgTest : Stat.LegalProgram Stat.Btest s_elm_StandardSingleNullaryCtorLetFunArgTest :=
+  Stat.legal_of_W wcheck_elm_StandardSingleNullaryCtorLetFunArgTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardSingleNullaryCtorLetFunArgTest : Stat.endToEndW Stat.Btest s_elm_StandardSingleNullaryCtorLetFunArgTest = .ok g_elm_StandardSingleNullaryCtorLetFunArgTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardSingleNullaryCtorLetFunArgTest
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardSingleNullaryCtorLetFunArgTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorLetFunArgTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardSingleNullaryCtorLetFunArgTest (Stat.value_of_viewChecks t_elm_StandardSingleNullaryCtorLetFunArgTest)
+
+/-- tests/elm/src/StandardSingleNullaryCtorLetFunArgTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardSingleNullaryCtorLetFunArgTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardSingleNullaryCtorLetFunArgTest) r → r = g_elm_StandardSingleNullaryCtorLetFunArgTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardSingleNullaryCtorLetFunArgTest
+
+
+/-- tests/elm/src/StandardTriplePatternLambdaTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardTriplePatternLambdaTest : Stat.wCheck Stat.Btest s_elm_StandardTriplePatternLambdaTest (some g_elm_StandardTriplePatternLambdaTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardTriplePatternLambdaTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardTriplePatternLambdaTest : Stat.LegalProgram Stat.Btest s_elm_StandardTriplePatternLambdaTest :=
+  Stat.legal_of_W wcheck_elm_StandardTriplePatternLambdaTest
+
+/-- tests/elm/src/StandardTriplePatternLambdaTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardTriplePatternLambdaTest : Stat.endToEndW Stat.Btest s_elm_StandardTriplePatternLambdaTest = .ok g_elm_StandardTriplePatternLambdaTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardTriplePatternLambdaTest
+
+/-- tests/elm/src/StandardTriplePatternLambdaTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardTriplePatternLambdaTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardTriplePatternLambdaTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardTriplePatternLambdaTest (Stat.value_of_viewChecks t_elm_StandardTriplePatternLambdaTest)
+
+/-- tests/elm/src/StandardTriplePatternLambdaTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardTriplePatternLambdaTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardTriplePatternLambdaTest) r → r = g_elm_StandardTriplePatternLambdaTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardTriplePatternLambdaTest
+
+
+/-- tests/elm/src/StandardTriplePatternLetFunArgTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardTriplePatternLetFunArgTest : Stat.wCheck Stat.Btest s_elm_StandardTriplePatternLetFunArgTest (some g_elm_StandardTriplePatternLetFunArgTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardTriplePatternLetFunArgTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardTriplePatternLetFunArgTest : Stat.LegalProgram Stat.Btest s_elm_StandardTriplePatternLetFunArgTest :=
+  Stat.legal_of_W wcheck_elm_StandardTriplePatternLetFunArgTest
+
+/-- tests/elm/src/StandardTriplePatternLetFunArgTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardTriplePatternLetFunArgTest : Stat.endToEndW Stat.Btest s_elm_StandardTriplePatternLetFunArgTest = .ok g_elm_StandardTriplePatternLetFunArgTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardTriplePatternLetFunArgTest
+
+/-- tests/elm/src/StandardTriplePatternLetFunArgTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardTriplePatternLetFunArgTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardTriplePatternLetFunArgTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardTriplePatternLetFunArgTest (Stat.value_of_viewChecks t_elm_StandardTriplePatternLetFunArgTest)
+
+/-- tests/elm/src/StandardTriplePatternLetFunArgTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardTriplePatternLetFunArgTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardTriplePatternLetFunArgTest) r → r = g_elm_StandardTriplePatternLetFunArgTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardTriplePatternLetFunArgTest
+
+
+/-- tests/elm/src/StandardTuplePatternLetFunArgTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardTuplePatternLetFunArgTest : Stat.wCheck Stat.Btest s_elm_StandardTuplePatternLetFunArgTest (some g_elm_StandardTuplePatternLetFunArgTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardTuplePatternLetFunArgTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardTuplePatternLetFunArgTest : Stat.LegalProgram Stat.Btest s_elm_StandardTuplePatternLetFunArgTest :=
+  Stat.legal_of_W wcheck_elm_StandardTuplePatternLetFunArgTest
+
+/-- tests/elm/src/StandardTuplePatternLetFunArgTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardTuplePatternLetFunArgTest : Stat.endToEndW Stat.Btest s_elm_StandardTuplePatternLetFunArgTest = .ok g_elm_StandardTuplePatternLetFunArgTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardTuplePatternLetFunArgTest
+
+/-- tests/elm/src/StandardTuplePatternLetFunArgTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardTuplePatternLetFunArgTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardTuplePatternLetFunArgTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardTuplePatternLetFunArgTest (Stat.value_of_viewChecks t_elm_StandardTuplePatternLetFunArgTest)
+
+/-- tests/elm/src/StandardTuplePatternLetFunArgTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardTuplePatternLetFunArgTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardTuplePatternLetFunArgTest) r → r = g_elm_StandardTuplePatternLetFunArgTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardTuplePatternLetFunArgTest
+
+
+/-- tests/elm/src/StandardUnitPatternFunArgTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardUnitPatternFunArgTest : Stat.wCheck Stat.Btest s_elm_StandardUnitPatternFunArgTest (some g_elm_StandardUnitPatternFunArgTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardUnitPatternFunArgTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardUnitPatternFunArgTest : Stat.LegalProgram Stat.Btest s_elm_StandardUnitPatternFunArgTest :=
+  Stat.legal_of_W wcheck_elm_StandardUnitPatternFunArgTest
+
+/-- tests/elm/src/StandardUnitPatternFunArgTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardUnitPatternFunArgTest : Stat.endToEndW Stat.Btest s_elm_StandardUnitPatternFunArgTest = .ok g_elm_StandardUnitPatternFunArgTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardUnitPatternFunArgTest
+
+/-- tests/elm/src/StandardUnitPatternFunArgTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardUnitPatternFunArgTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardUnitPatternFunArgTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardUnitPatternFunArgTest (Stat.value_of_viewChecks t_elm_StandardUnitPatternFunArgTest)
+
+/-- tests/elm/src/StandardUnitPatternFunArgTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardUnitPatternFunArgTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardUnitPatternFunArgTest) r → r = g_elm_StandardUnitPatternFunArgTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardUnitPatternFunArgTest
+
+
+/-- tests/elm/src/StandardUnitPatternLetDestructTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardUnitPatternLetDestructTest : Stat.wCheck Stat.Btest s_elm_StandardUnitPatternLetDestructTest (some g_elm_StandardUnitPatternLetDestructTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardUnitPatternLetDestructTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardUnitPatternLetDestructTest : Stat.LegalProgram Stat.Btest s_elm_StandardUnitPatternLetDestructTest :=
+  Stat.legal_of_W wcheck_elm_StandardUnitPatternLetDestructTest
+
+/-- tests/elm/src/StandardUnitPatternLetDestructTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardUnitPatternLetDestructTest : Stat.endToEndW Stat.Btest s_elm_StandardUnitPatternLetDestructTest = .ok g_elm_StandardUnitPatternLetDestructTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardUnitPatternLetDestructTest
+
+/-- tests/elm/src/StandardUnitPatternLetDestructTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardUnitPatternLetDestructTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardUnitPatternLetDestructTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardUnitPatternLetDestructTest (Stat.value_of_viewChecks t_elm_StandardUnitPatternLetDestructTest)
+
+/-- tests/elm/src/StandardUnitPatternLetDestructTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardUnitPatternLetDestructTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardUnitPatternLetDestructTest) r → r = g_elm_StandardUnitPatternLetDestructTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardUnitPatternLetDestructTest
+
+
+/-- tests/elm/src/StandardUnitPatternLetFunArgTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
+theorem wcheck_elm_StandardUnitPatternLetFunArgTest : Stat.wCheck Stat.Btest s_elm_StandardUnitPatternLetFunArgTest (some g_elm_StandardUnitPatternLetFunArgTest.reduced) = true :=
+  Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)
+
+/-- tests/elm/src/StandardUnitPatternLetFunArgTest.elm [parse] [harness] [params] -/
+theorem legal_elm_StandardUnitPatternLetFunArgTest : Stat.LegalProgram Stat.Btest s_elm_StandardUnitPatternLetFunArgTest :=
+  Stat.legal_of_W wcheck_elm_StandardUnitPatternLetFunArgTest
+
+/-- tests/elm/src/StandardUnitPatternLetFunArgTest.elm: Lean's pipeline with W (derived forms, W, the checks, specialisation and erasure) gives the translator's reduced program [parse] [harness] [params] -/
+theorem spec_elm_StandardUnitPatternLetFunArgTest : Stat.endToEndW Stat.Btest s_elm_StandardUnitPatternLetFunArgTest = .ok g_elm_StandardUnitPatternLetFunArgTest.reduced :=
+  Stat.endToEndW_of_wCheck wcheck_elm_StandardUnitPatternLetFunArgTest
+
+/-- tests/elm/src/StandardUnitPatternLetFunArgTest.elm: r:p-program with both premises, in the test basis [parse] [harness] [params] -/
+theorem mean_elm_StandardUnitPatternLetFunArgTest :
+    ∃ τ PE v, Stat.ProgramSem Stat.Btest (Stat.bareOf s_elm_StandardUnitPatternLetFunArgTest) (τ, PE, v) :=
+  Stat.programSem_of_wCheck wcheck_elm_StandardUnitPatternLetFunArgTest (Stat.value_of_viewChecks t_elm_StandardUnitPatternLetFunArgTest)
+
+/-- tests/elm/src/StandardUnitPatternLetFunArgTest.elm: the specialisation of the program is unique, and is the reduced program the translator wrote [parse] [harness] [params] -/
+theorem ident_elm_StandardUnitPatternLetFunArgTest :
+    ∀ r, Stat.SpecOf Stat.Btest (Stat.bareOf s_elm_StandardUnitPatternLetFunArgTest) r → r = g_elm_StandardUnitPatternLetFunArgTest.reduced :=
+  Stat.ident_of_wCheck wcheck_elm_StandardUnitPatternLetFunArgTest
+
+
 /-- tests/elm/src/StringCasePatternCommaTest.elm: W's derivation of the program (plan step 11, principal) passes Chapter 9's conditions and the further restrictions, and specialisation and erasure give the translator's reduced program [parse] [harness] [params] -/
 theorem wcheck_elm_StringCasePatternCommaTest : Stat.wCheck Stat.Btest s_elm_StringCasePatternCommaTest (some g_elm_StringCasePatternCommaTest.reduced) = true :=
   Stat.wCheck_of_ctx ctx_83951108_eq (by decide +kernel)

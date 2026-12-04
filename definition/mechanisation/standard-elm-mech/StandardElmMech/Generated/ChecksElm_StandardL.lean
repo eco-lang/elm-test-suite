@@ -11,6 +11,20 @@ open StandardElm.D
     statement about the log of its evaluation (`ViewChecks`), or `NoMeaning`. -/
 #mod_program_theorems
   g_elm_StandardLetStrictTest
+  g_elm_StandardParenPatternFunArgTest
+  g_elm_StandardParenPatternLetDestructTest
+  g_elm_StandardSingleCtorPatternLambdaTest
+  g_elm_StandardSingleNullaryCtorCaseTest
+  g_elm_StandardSingleNullaryCtorFunArgTest
+  g_elm_StandardSingleNullaryCtorLambdaTest
+  g_elm_StandardSingleNullaryCtorLetDestructTest
+  g_elm_StandardSingleNullaryCtorLetFunArgTest
+  g_elm_StandardTriplePatternLambdaTest
+  g_elm_StandardTriplePatternLetFunArgTest
+  g_elm_StandardTuplePatternLetFunArgTest
+  g_elm_StandardUnitPatternFunArgTest
+  g_elm_StandardUnitPatternLetDestructTest
+  g_elm_StandardUnitPatternLetFunArgTest
   g_elm_StringCasePatternCommaTest
   g_elm_StringCreationMatrixTest
   g_elm_StringEscapeCrTest
